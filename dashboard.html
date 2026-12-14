@@ -1,999 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<link rel="icon"
-type="image/png"
-href="assets/images/favicon.png">
-
-<title>Dashboard - Elyra</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:'Inter',sans-serif;
-  color:white;
-  overflow-x:hidden;
-
-  background:
-  radial-gradient(circle at top left, rgba(168,85,247,0.18), transparent 30%),
-  radial-gradient(circle at bottom right, rgba(103,232,249,0.18), transparent 30%),
-  linear-gradient(135deg,#0B1020,#111827,#0F172A);
-
-  min-height:100vh;
-  padding-top:110px;
-}
-
-/* GRID */
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-
-  background:
-  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-
-  background-size:40px 40px;
-
-  z-index:-10;
-}
-
-/* ===== NAVBAR ===== */
-
-.navbar{
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:22px 6%;
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  background:rgba(10,15,30,0.78);
-
-  backdrop-filter:blur(18px);
-
-  border-bottom:1px solid rgba(255,255,255,0.08);
-
-  z-index:9999;
-}
-
-.logo-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-}
-
-.logo-img{
-  width:34px;
-}
-
-.logo-text{
-  font-size:24px;
-  font-family:'Orbitron';
-  font-weight:700;
-
-  background:linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:26px;
-  list-style:none;
-}
-
-.nav-links a{
-  text-decoration:none;
-  color:#CBD5E1;
-
-  font-size:15px;
-  font-weight:500;
-
-  transition:0.3s;
-
-  position:relative;
-}
-
-.nav-links a::after{
-  content:"";
-  position:absolute;
-
-  left:0;
-  bottom:-5px;
-
-  width:0%;
-  height:2px;
-
-  background:#67E8F9;
-
-  transition:0.3s;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.nav-links a:hover{
-  color:#67E8F9;
-}
-
-/* ===== DROPDOWN ===== */
-
-.dropdown{
-  position:relative;
-}
-
-.dropdown-menu{
-  position:absolute;
-  top:100%;
-  left:0;
-
-  background:rgba(15,20,35,0.92);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:16px;
-
-  display:none;
-
-  padding:10px;
-
-  min-width:210px;
-
-  backdrop-filter:blur(16px);
-
-  z-index:99999;
-
-  margin-top:8px;
-
-  transform:translateY(10px);
-
-  transition:0.25s ease;
-}
-
-.dropdown::after{
-
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  top:100%;
-
-  width:100%;
-  height:20px;
-}
-
-.dropdown-menu li{
-  list-style:none;
-}
-
-.dropdown-menu a{
-  display:block;
-
-  padding:12px 14px;
-
-  color:#CBD5E1;
-
-  border-radius:10px;
-
-  transition:0.3s;
-}
-
-.dropdown-menu a:hover{
-  color:#67E8F9;
-
-  background:
-  rgba(103,232,249,0.08);
-
-  transform:translateX(4px);
-}
-
-.dropdown:hover .dropdown-menu{
-  display:block;
-}
-
-/* FLAG */
-
-.hackclub-flag{
-  position:fixed;
-  top:78px;
-  left:0;
-  width:170px;
-  z-index:999;
-
-  animation:floatFlag 3s ease-in-out infinite;
-}
-
-@keyframes floatFlag{
-
-  0%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-  50%{
-    transform:translateY(10px) rotate(2deg);
-  }
-
-  100%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-}
-
-/* HEADER */
-
-.header{
-  width:92%;
-  margin:auto;
-
-  padding:35px;
-
-  border-radius:30px;
-
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  backdrop-filter:blur(16px);
-}
-
-.header h1{
-  font-size:48px;
-  font-family:'Orbitron';
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.header p{
-  margin-top:14px;
-  color:#CBD5E1;
-}
-
-/* LAYOUT */
-
-.layout{
-  width:92%;
-  margin:30px auto;
-
-  display:grid;
-
-  grid-template-columns:2fr 1fr;
-
-  gap:25px;
-}
-
-/* CARD */
-
-.card,
-.box{
-
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:26px;
-
-  padding:25px;
-
-  backdrop-filter:blur(16px);
-}
-
-.card h3,
-.box h4{
-  margin-bottom:20px;
-}
-
-/* PROJECT CHIP */
-
-.project-chip{
-  padding:14px 22px;
-
-  background:rgba(255,255,255,0.06);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:999px;
-
-  display:inline-block;
-
-  margin:8px;
-
-  cursor:pointer;
-
-  transition:0.3s;
-}
-
-.project-chip:hover{
-  transform:translateY(-4px);
-
-  background:
-  linear-gradient(
-  90deg,
-  rgba(103,232,249,0.15),
-  rgba(168,85,247,0.15)
-  );
-}
-
-.completed-chip{
-  border:1px solid #67E8F9;
-}
-
-/* BADGES */
-
-.badges{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.badge{
-  padding:12px 18px;
-
-  border-radius:999px;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA
-  );
-
-  color:black;
-
-  font-weight:700;
-
-  font-size:13px;
-}
-
-/* STREAK */
-
-.week{
-  display:flex;
-  gap:10px;
-  margin-top:20px;
-}
-
-.week span{
-  width:38px;
-  height:38px;
-
-  border-radius:50%;
-
-  background:#1A2238;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.week .active{
-  background:#67E8F9;
-  color:black;
-}
-
-/* BUTTON */
-
-button{
-  padding:14px 24px;
-
-  border:none;
-
-  border-radius:999px;
-
-  cursor:pointer;
-
-  font-weight:700;
-
-  transition:0.3s;
-}
-
-.profile-btn{
-  width:100%;
-  margin-top:20px;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA
-  );
-
-  color:black;
-}
-
-.profile-btn:hover{
-  transform:translateY(-4px);
-}
-
-/* MODAL */
-
-.modal{
-  position:fixed;
-  inset:0;
-
-  background:rgba(0,0,0,0.75);
-
-  display:none;
-
-  justify-content:center;
-  align-items:center;
-
-  z-index:99999;
-}
-
-.modal-box{
-  width:450px;
-
-  max-height:90vh;
-
-  overflow-y:auto;
-
-  padding:30px;
-
-  border-radius:30px;
-
-  background:#0F172A;
-
-  border:1px solid rgba(255,255,255,0.08);
-}
-
-.modal-box h2{
-  margin-bottom:15px;
-  font-family:'Orbitron';
-}
-
-.modal-box p{
-  color:#CBD5E1;
-  margin:10px 0;
-}
-
-.modal-box button{
-  width:100%;
-  margin-top:12px;
-}
-
-.modal-box input,
-.modal-box textarea{
-
-  width:100%;
-
-  margin-top:12px;
-
-  padding:14px;
-
-  border:none;
-
-  outline:none;
-
-  border-radius:14px;
-
-  background:#111827;
-
-  color:white;
-}
-
-.open{
-  background:#67E8F9;
-  color:black;
-}
-
-.complete{
-  background:#A78BFA;
-  color:white;
-}
-
-.remove{
-  background:#111827;
-  color:white;
-  border:1px solid rgba(255,255,255,0.08);
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-  .layout{
-    grid-template-columns:1fr;
-  }
-
-}
-
-
-.footer {
-    background: #050816;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding: 60px 8% 25px;
-    margin-top: 100px;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-}
-
-.footer-brand h2 {
-    font-size: 2rem;
-    color: #fff;
-    margin-bottom: 10px;
-}
-
-.footer-brand p {
-    color: #b8b8d4;
-    line-height: 1.6;
-}
-
-.footer-desc {
-    margin-top: 12px;
-    max-width: 350px;
-}
-
-.footer-links h3 {
-    color: #fff;
-    margin-bottom: 15px;
-    font-size: 1.1rem;
-}
-
-.footer-links a {
-    display: block;
-    color: #b8b8d4;
-    text-decoration: none;
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: #7c8cff;
-    transform: translateX(5px);
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    margin-top: 40px;
-    padding-top: 20px;
-    text-align: center;
-    color: #8d8da5;
-    font-size: 0.95rem;
-}
-
-.footer-bottom p:last-child {
-    margin-top: 8px;
-    color: #7c8cff;
-}
-
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard — Elyra Club</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <script>
+    if (localStorage.getItem('elyra-theme') === 'dark' || (!localStorage.getItem('elyra-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
     }
-
-    .footer-desc {
-        margin: auto;
-    }
-}
-
-</style>
-
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-
-<a href="https://hackclub.com"
-target="_blank">
-
-  <img
-  src="assets/images/hackclub-flag.png"
-  class="hackclub-flag">
-
-</a>
-
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-  <a href="index.html"
-  class="logo-wrap">
-
-    <img src="assets/images/elyra-logo.png"
-    class="logo-img">
-
-    <span class="logo-text">
-      ELYRA
-    </span>
-
+  <a class="hc-flag" href="https://hackclub.com" target="_blank" rel="noopener noreferrer" aria-label="Hack Club">
+    <img src="assets/images/hackclub-flag.png" alt="Hack Club">
   </a>
 
-  <ul class="nav-links">
-
-    <li><a href="about.html">About</a></li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="founders.html">Founders</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-
-    <li class="dropdown">
-
-      <a href="#">
-        Skill Arenas ▾
-      </a>
-
-      <ul class="dropdown-menu">
-
-        <li>
-          <a href="helix-lab.html">
-            Helix Lab
-          </a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="projects.html">Programs</a></li>
+        <li><a class="nav-link" href="events.html">Events</a></li>
+        <li><a class="nav-link" href="team.html">Team</a></li>
+        <li><a class="nav-link" href="founders.html">Founders</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-drop-btn">Skill Arenas &#9662;</button>
+          <div class="dropdown-box">
+            <a href="nexus-forge.html">Nexus Forge <span>Web</span></a>
+            <a href="helix-lab.html">Helix Lab <span>Hardware</span></a>
+            <a href="appocalypse.html">Appocalypse <span>Apps &amp; CLI</span></a>
+            <a href="aether-arena.html">Aether Arena <span>Games</span></a>
+          </div>
         </li>
-
-        <li>
-          <a href="nexus-forge.html">
-            Nexus Forge
-          </a>
-        </li>
-
-        <li>
-          <a href="appocalypse.html">
-            Appocalypse
-          </a>
-        </li>
-
-        <li>
-          <a href="aether-arena.html">
-            Aether Arena
-          </a>
-        </li>
-
       </ul>
-
-    </li>
-
-    <li>
-      <a href="profile.html">
-        Profile
-      </a>
-    </li>
-
-    <li id="logoutBtn">
-      <a href="#">
-        Logout
-      </a>
-    </li>
-
-  </ul>
-
-</nav>
-
-<!-- HEADER -->
-
-<div class="header">
-
-  <h1>
-
-    Welcome,
-    <span id="username">
-
-      Champ
-
-    </span>
-
-
-  </h1>
-
-  <p>
-
-    Track projects, streaks,
-    badges and submissions.
-
-  </p>
-
-</div>
-
-<!-- LAYOUT -->
-
-<div class="layout">
-
-  <!-- LEFT -->
-
-  <div>
-
-    <!-- CURRENT -->
-
-    <div class="card">
-
-      <h3>
-        🟢 Current Projects
-      </h3>
-
-      <div id="current"></div>
-
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+        <a href="join.html" class="btn btn-outline btn-sm auth-guest">Join Club</a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest">Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-member hidden">Dashboard</a>
+        <a href="profile.html" class="btn btn-outline btn-sm auth-member hidden">Profile</a>
+        <button type="button" class="btn btn-outline btn-sm auth-member logout-trigger hidden">Logout</button>
+        <button type="button" class="icon-btn hamburger" id="menuBtn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
-
-    <!--PENDING-->
-
-    <div class="card"
-      style="margin-top:25px;">
-
-      <h3>
-    🟡 Waiting For Approval
-      </h3>
-
-      <div id="pending"></div>
-
-</div>
-
-    <!-- COMPLETED -->
-
-    <div class="card"
-    style="margin-top:25px;">
-
-      <h3>
-        🔵 Completed Projects
-      </h3>
-
-      <div id="completed"></div>
-
+    <div class="mobile-drawer" id="mobileMenu">
+      <a href="about.html">About</a><a href="projects.html">Hack Club Programs</a><a href="events.html">Events</a><a href="team.html">Team</a><a href="founders.html">Founders</a><a href="gallery.html">Gallery</a>
+      <a href="nexus-forge.html">Nexus Forge</a><a href="helix-lab.html">Helix Lab</a><a href="appocalypse.html">Appocalypse</a><a href="aether-arena.html">Aether Arena</a>
+      <div class="mobile-drawer-btns">
+        <a href="profile.html" class="btn btn-primary btn-sm">Profile</a>
+        <button type="button" class="btn btn-outline btn-sm logout-trigger">Logout</button>
+      </div>
     </div>
+  </header>
 
-    <!-- BADGES -->
+  <main class="dash-main">
+    <div class="container">
+      <section class="dash-top">
+        <div>
+          <h1>Welcome, <span id="username">Builder</span></h1>
+          <p style="color: var(--muted); font-size: 15px;">Track active Hack Club programs, custom club builds, and daily streaks.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" id="openCustomBtn" class="btn btn-outline btn-sm">+ Custom Project</button>
+          <a href="projects.html" class="btn btn-primary btn-sm">Browse Programs</a>
+          <a href="profile.html" class="btn btn-outline btn-sm">Edit Profile</a>
+        </div>
+      </section>
 
-    <div class="card"
-    style="margin-top:25px;">
+      <div class="dash-grid">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Current Projects</h2>
+              <span class="tag tag-green">Active</span>
+            </div>
+            <div id="current" class="project-list">
+              <p class="empty-box">Loading active projects...</p>
+            </div>
+          </section>
 
-      <h3>
-        🏆 Badges
-      </h3>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Waiting for Review</h2>
+              <span class="tag tag-amber">Pending</span>
+            </div>
+            <div id="pending" class="project-list">
+              <p class="empty-box">Loading pending submissions...</p>
+            </div>
+          </section>
 
-      <div id="badges"
-      class="badges"></div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Completed Ships</h2>
+              <span class="tag tag-blue">Shipped</span>
+            </div>
+            <div id="completed" class="project-list">
+              <p class="empty-box">Loading completed projects...</p>
+            </div>
+          </section>
 
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Earned Badges</h2>
+            </div>
+            <div id="badges" class="badge-list"></div>
+          </section>
+        </div>
+
+        <aside style="display: flex; flex-direction: column; gap: 18px;">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Daily Streak</h2>
+              <span class="tag tag-blue">Visit Log</span>
+            </div>
+            <div id="streak"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Builder Note</h2>
+            </div>
+            <p id="quote" style="color: var(--muted); font-size: 14.5px;"></p>
+          </section>
+        </aside>
+      </div>
     </div>
+  </main>
 
+  <div id="modal" class="modal-backdrop"></div>
+
+  <div id="customModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="customTitle" style="font-size: 20px;">Add Custom Project</h2>
+          <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">Log a personal or club build outside the catalog.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="customModal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="customForm" class="form-stack">
+        <div class="field"><label for="customName">Project Name</label><input class="input" type="text" id="customName" placeholder="e.g. Study Timer CLI" required></div>
+        <div class="field">
+          <label for="customArena">Skill Arena</label>
+          <select class="input" id="customArena">
+            <option value="Nexus Forge">Nexus Forge (Web)</option>
+            <option value="Helix Lab">Helix Lab (Hardware)</option>
+            <option value="Appocalypse">Appocalypse (Apps)</option>
+            <option value="Aether Arena">Aether Arena (Games)</option>
+          </select>
+        </div>
+        <div class="field"><label for="customLink">GitHub / Project Link (optional)</label><input class="input" type="url" id="customLink" placeholder="https://github.com/..."></div>
+        <div class="field"><label for="customDesc">Short Description</label><textarea class="textarea" id="customDesc" placeholder="What are you building?" required></textarea></div>
+        <button type="submit" id="addCustomBtn" class="btn btn-primary" style="width: 100%;">Add Project</button>
+      </form>
+    </div>
   </div>
 
-  <!-- RIGHT -->
-
-  <div>
-
-    <!-- STREAK -->
-
-    <div class="box">
-
-      <h4>
-        🔥 Streak
-      </h4>
-
-      <div id="streak"></div>
-
+  <div id="submissionModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="submissionTitle" style="font-size: 20px;">Submit Project for Review</h2>
+          <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">Paste your repository, live demo, and Hackatime details.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="submissionModal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="submissionForm" class="form-stack">
+        <div class="field"><label for="githubLink">GitHub Repository URL</label><input class="input" type="url" id="githubLink" placeholder="https://github.com/username/repo" required></div>
+        <div class="field"><label for="demoLink">Live Demo URL</label><input class="input" type="url" id="demoLink" placeholder="https://username.github.io/project"></div>
+        <div class="field"><label for="hackatimeProject">Hackatime Project Link / Name</label><input class="input" type="text" id="hackatimeProject" placeholder="Hackatime reference"></div>
+        <div class="field"><label for="submittedImage">Screenshot Link</label><input class="input" type="url" id="submittedImage" placeholder="https://..."></div>
+        <div class="field"><label for="submissionDesc">What did you build?</label><textarea class="textarea" id="submissionDesc" placeholder="Summary of features and what you learned" required></textarea></div>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Submit for Approval</button>
+      </form>
     </div>
-
-    <!-- QUOTE -->
-
-    <div class="box"
-    style="margin-top:25px;">
-
-      <h4>
-        💬 Motivation
-      </h4>
-
-      <div id="quote"></div>
-
-    </div>
-
-    <!-- PROFILE -->
-
-    <button class="profile-btn"
-    onclick="location.href='profile.html'">
-
-      Edit Profile
-
-    </button>
-
   </div>
 
-</div>
+  <div id="approvalModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="approvalTitle" style="font-size: 20px;">Review Submission</h2>
+          <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">Approve the build or request updates.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="approvalModal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
 
-<!-- PROJECT MODAL -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+        <button type="button" id="approvedMode" class="btn btn-primary">Approve Build</button>
+        <button type="button" id="rejectedMode" class="btn btn-danger">Request Changes</button>
+      </div>
 
-<div id="modal"
-class="modal"></div>
+      <div id="approvedFields" style="display: none;">
+        <div class="form-stack">
+          <div class="field"><label for="approvalDate">Approval Date</label><input class="input" type="date" id="approvalDate"></div>
+          <div class="field"><label for="approvalMessage">Approval Message</label><textarea class="textarea" id="approvalMessage" placeholder="Notes on the shipped build"></textarea></div>
+          <div class="field"><label for="approvalImage">Approval Screenshot URL</label><input class="input" type="url" id="approvalImage" placeholder="https://..."></div>
+          <button type="button" id="approveBtn" class="btn btn-primary" style="width: 100%;">Save Approved Status</button>
+        </div>
+      </div>
 
-<!-- SUBMISSION MODAL -->
-
-<div id="submissionModal"
-class="modal">
-
-  <div class="modal-box">
-
-    <h2>
-      Submit Project 
-    </h2>
-
-    <input id="githubLink"
-    placeholder="GitHub Repo Link">
-
-    <input id="demoLink"
-    placeholder="Demo Link">
-
-    <input id="hackatimeProject"
-    placeholder="Hackatime Project Links">
-
-    <input id="submittedImage"
-    placeholder="Submitted Screenshot Link">
-
-    <textarea id="submissionDesc"
-    placeholder="Describe your project"></textarea>
-
-    <button id="submitBtn"
-    class="complete">
-
-      Submit - Waiting For Approval
-
-    </button>
-
-  </div>
-
-</div>
-
-<!-- APPROVAL MODAL -->
-
-<div id="approvalModal"
-class="modal">
-
-  <div class="modal-box">
-
-  <h2>
-    Review Submission 
-  </h2>
-
-  <button id="approvedMode"
-  class="complete">
-
-    Approved ✅
-
-  </button>
-
-  <button id="rejectedMode"
-  class="remove">
-
-    Rejected ❌
-
-  </button>
-
-  <!-- APPROVED -->
-
-  <div id="approvedFields"
-  style="display:none;">
-
-    <input id="approvalDate"
-    placeholder="Approval Date">
-
-    <textarea id="approvalMessage"
-    placeholder="Approval Message"></textarea>
-
-    <input id="approvalImage"
-    placeholder="Approval Screenshot Link">
-
-    <button id="approveBtn"
-    class="complete">
-
-      Save Approved Status
-
-    </button>
-
-  </div>
-
-  <!-- REJECTED -->
-
-  <div id="rejectedFields"
-  style="display:none;">
-
-    <input id="rejectDate"
-    placeholder="Reject Date">
-
-    <textarea id="rejectReason"
-    placeholder="Reject Message / Reason"></textarea>
-
-    <input id="rejectImage"
-    placeholder="Reject Screenshot Link">
-
-    <button id="rejectBtn"
-    class="remove">
-
-      Save Rejected Status
-
-    </button>
-
-  </div>
-
-</div>
-
-</div>
-
-<footer class="footer">
-  <div class="footer-container">
-
-    <div class="footer-brand">
-      <h2>Elyra Club</h2>
-      <p>Build • Learn • Create</p>
-      <p class="footer-desc">
-        A teen-led innovation community powered by Hack Club.
-      </p>
+      <div id="rejectedFields" style="display: none;">
+        <div class="form-stack">
+          <div class="field"><label for="rejectDate">Review Date</label><input class="input" type="date" id="rejectDate"></div>
+          <div class="field"><label for="rejectReason">Feedback / What Needs Fixing</label><textarea class="textarea" id="rejectReason" placeholder="Explain what needs updating"></textarea></div>
+          <div class="field"><label for="rejectImage">Reference Screenshot URL</label><input class="input" type="url" id="rejectImage" placeholder="https://..."></div>
+          <button type="button" id="rejectBtn" class="btn btn-danger" style="width: 100%;">Return to Active Queue</button>
+        </div>
+      </div>
     </div>
-
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <a href="about.html">About</a>
-      <a href="events.html">Events</a>
-      <a href="team.html">Team</a>
-      <a href="founders.html">Founders</a>
-      <a href="https://hackclub.com/conduct">Code Of Conduct</a>
-      <a href="https://hackclub.com/privacy-and-terms">Privacy and Terms</a>
-      <a href="https://hackclub.com/safety">Safety</a>
-      <a href="https://hackclub.com/safeguarding">SafeGuarding</a>
-    </div>
-
-    <div class="footer-links">
-      <h3>Skill Arenas</h3>
-      <a href="nexus-forge.html">Nexus Forge</a>
-      <a href="helix-lab.html">Helix Lab</a>
-      <a href="appocalypse.html">Appocalypse</a>
-      <a href="aether-arena.html">Aether Arena</a>
-    </div>
-
-    <div class="footer-links">
-      <h3>Connect</h3>
-      <a href="https://www.instagram.com/official_elyraclub" target="_blank">Instagram</a>
-      <a href="https://www.linkedin.com/in/elyra-club-1212ba417/?isSelfProfile=true" target="_blank">LinkedIn</a>
-      <a href="https://github.com/elyra-club-hc" target="_blank">GitHub</a>
-      <a href="mailto:elyraclub@gmail.com">elyra.club@gmail.com</a>
-    </div>
-
   </div>
 
-  <div class="footer-bottom">
-    <p>© 2026 Elyra Club • Powered by Hack Club </p>
-    <p>From ideas to reality.</p>
-  </div>
-</footer>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></div>
+          <p class="footer-desc">Student-run Hack Club chapter. 40+ builders shipping real websites, hardware, apps, and games.</p>
+        </div>
+        <div class="footer-col"><h3>Club</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Programs (46)</a></li><li><a href="events.html">Events</a></li><li><a href="team.html">Team</a></li><li><a href="founders.html">Founders</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h3>Skill Arenas</h3><ul><li><a href="nexus-forge.html">Nexus Forge</a></li><li><a href="helix-lab.html">Helix Lab</a></li><li><a href="appocalypse.html">Appocalypse</a></li><li><a href="aether-arena.html">Aether Arena</a></li></ul></div>
+        <div class="footer-col"><h3>Connect &amp; Policy</h3><ul><li><a href="https://www.instagram.com/official_elyraclub" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.linkedin.com/in/elyra-club-1212ba417/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/elyra-club-hc" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:elyraclub@gmail.com">elyraclub@gmail.com</a></li><li><a href="https://hackclub.com/conduct" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li><li><a href="https://hackclub.com/privacy-and-terms" target="_blank" rel="noopener noreferrer">Privacy &amp; Terms</a></li><li><a href="https://hackclub.com/safety" target="_blank" rel="noopener noreferrer">Safety</a></li><li><a href="https://hackclub.com/safeguarding" target="_blank" rel="noopener noreferrer">Safeguarding</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Elyra Club &bull; Powered by Hack Club</span>
+        <span>Build &bull; Learn &bull; Ship</span>
+      </div>
+    </div>
+  </footer>
 
-<script type="module"
-src="js/dashboard.js">
-</script>
-
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>

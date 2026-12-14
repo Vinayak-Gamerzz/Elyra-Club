@@ -1,302 +1,129 @@
-
 import {
-
-authState,
-logout,
-
-saveProfile,
-loadProfile,
-
-loadProjects,
-loadBadges
-
+  authState,
+  saveProfile,
+  loadProfile,
+  loadProjects,
+  loadBadges
 } from "./firebase.js";
+import { showToast } from "./site.js";
 
-/* ELEMENTS */
+const profileForm = document.getElementById("profileForm");
+const saveBtn = document.getElementById("saveBtn");
 
-const logoutBtn =
-document.getElementById("logoutBtn");
+const usernameInput = document.getElementById("username");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const dobInput = document.getElementById("dob");
+const ageInput = document.getElementById("age");
+const foodInput = document.getElementById("food");
+const skillInput = document.getElementById("skill");
+const sportInput = document.getElementById("sport");
+const hobbyInput = document.getElementById("hobby");
+const goalInput = document.getElementById("goal");
+const bioInput = document.getElementById("bio");
 
-const saveBtn =
-document.getElementById("saveBtn");
+const avatarEl = document.getElementById("avatar");
+const profileUsernameEl = document.getElementById("profileUsername");
+const profileBioEl = document.getElementById("profileBio");
 
-/* INPUTS */
+const currentCountEl = document.getElementById("currentCount");
+const pendingCountEl = document.getElementById("pendingCount");
+const completedCountEl = document.getElementById("completedCount");
+const badgeCountEl = document.getElementById("badgeCount");
+const currentStreakEl = document.getElementById("currentStreak");
+const highestStreakEl = document.getElementById("highestStreak");
 
-const username =
-document.getElementById("username");
-
-const nameInput =
-document.getElementById("name");
-
-const email =
-document.getElementById("email");
-
-const phone =
-document.getElementById("phone");
-
-const dob =
-document.getElementById("dob");
-
-const age =
-document.getElementById("age");
-
-const food =
-document.getElementById("food");
-
-const skill =
-document.getElementById("skill");
-
-const sport =
-document.getElementById("sport");
-
-const hobby =
-document.getElementById("hobby");
-
-const goal =
-document.getElementById("goal");
-
-const bio =
-document.getElementById("bio");
-
-/* PROFILE PREVIEW */
-
-const avatar =
-document.getElementById("avatar");
-
-const profileUsername =
-document.getElementById("profileUsername");
-
-const profileBio =
-document.getElementById("profileBio");
-
-/* STATS */
-
-const currentCount =
-document.getElementById("currentCount");
-
-const pendingCount =
-document.getElementById("pendingCount");
-
-const completedCount =
-document.getElementById("completedCount");
-
-const badgeCount =
-document.getElementById("badgeCount");
-
-const currentStreak =
-document.getElementById("currentStreak");
-
-const highestStreak =
-document.getElementById("highestStreak");
-
-/* AUTH */
-
-authState(async(user)=>{
-
-  if(user){
-
-    await loadEverything();
-
-  }else{
-
-    location.href =
-    "login.html";
+authState(async (user) => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
   }
 
+  try {
+    await loadEverything();
+  } catch (err) {
+    console.error("Profile load error:", err);
+    showToast("Could not load profile details.", "error");
+  }
 });
 
-/* LOAD EVERYTHING */
-
-async function loadEverything(){
-
-  /* PROFILE */
-
-  const profile =
-  await loadProfile();
-
-  if(profile){
-
-    username.value =
-    profile.username || "";
-
-    nameInput.value =
-    profile.name || "";
-
-    email.value =
-    profile.email || "";
-
-    phone.value =
-    profile.phone || "";
-
-    dob.value =
-    profile.dob || "";
-
-    age.value =
-    profile.age || "";
-
-    food.value =
-    profile.food || "";
-
-    skill.value =
-    profile.skill || "";
-
-    sport.value =
-    profile.sport || "";
-
-    hobby.value =
-    profile.hobby || "";
-
-    goal.value =
-    profile.goal || "";
-
-    bio.value =
-    profile.bio || "";
-
-    /* PREVIEW */
-
-    profileUsername.innerText =
-    profile.username || "Champ";
-
-    profileBio.innerText =
-    profile.bio ||
-    "Future builder of Elyra 🚀";
-
-    avatar.innerText =
-
-    profile.username
-    ? profile.username[0]
-      .toUpperCase()
-
-    : "E";
-
-    currentStreak.innerText =
-    profile.currentStreak || 1;
-
-    highestStreak.innerText =
-    profile.highestStreak || 1;
-  }
-
-  /* PROJECT STATS */
-
-  const projects =
-  await loadProjects();
-
-  currentCount.innerText =
-
-  projects.filter(
-    p=>p.status === "current"
-  ).length;
-
-  pendingCount.innerText =
-
-  projects.filter(
-    p=>p.status === "pending"
-  ).length;
-
-  completedCount.innerText =
-
-  projects.filter(
-    p=>p.status === "completed"
-  ).length;
-
-  /* BADGES */
-
-  const badges =
-  await loadBadges();
-
-  badgeCount.innerText =
-  badges.length;
+function updatePreview(nameVal, bioVal) {
+  const display = nameVal?.trim() || "Builder";
+  profileUsernameEl.textContent = display;
+  avatarEl.textContent = display[0].toUpperCase();
+  profileBioEl.textContent = bioVal?.trim() || "Building with Elyra Club";
 }
 
-/* LIVE PREVIEW */
+async function loadEverything() {
+  const profile = await loadProfile();
 
-username.oninput = ()=>{
+  if (profile) {
+    usernameInput.value = profile.username || "";
+    nameInput.value = profile.name || "";
+    emailInput.value = profile.email || "";
+    phoneInput.value = profile.phone || "";
+    dobInput.value = profile.dob || "";
+    ageInput.value = profile.age || "";
+    foodInput.value = profile.food || "";
+    skillInput.value = profile.skill || "";
+    sportInput.value = profile.sport || "";
+    hobbyInput.value = profile.hobby || "";
+    goalInput.value = profile.goal || "";
+    bioInput.value = profile.bio || "";
 
-  profileUsername.innerText =
+    updatePreview(profile.username || profile.name, profile.bio);
 
-  username.value || "Champ";
+    currentStreakEl.textContent = profile.currentStreak || 1;
+    highestStreakEl.textContent = profile.highestStreak || 1;
+  }
 
-  avatar.innerText =
+  const projects = await loadProjects();
+  currentCountEl.textContent = projects.filter((p) => p.status === "current").length;
+  pendingCountEl.textContent = projects.filter((p) => p.status === "pending").length;
+  completedCountEl.textContent = projects.filter((p) => p.status === "completed").length;
 
-  username.value
-  ? username.value[0]
-    .toUpperCase()
+  const badges = await loadBadges();
+  badgeCountEl.textContent = badges.length;
+}
 
-  : "E";
-};
+usernameInput.addEventListener("input", () => {
+  updatePreview(usernameInput.value, bioInput.value);
+});
 
-bio.oninput = ()=>{
+bioInput.addEventListener("input", () => {
+  updatePreview(usernameInput.value || nameInput.value, bioInput.value);
+});
 
-  profileBio.innerText =
-
-  bio.value ||
-  "Future builder of Elyra 🚀";
-};
-
-/* SAVE */
-
-saveBtn.onclick =
-async ()=>{
-
-  await saveProfile({
-
-    username:
-    username.value,
-
-    name:
-    nameInput.value,
-
-    email:
-    email.value,
-
-    phone:
-    phone.value,
-
-    dob:
-    dob.value,
-
-    age:
-    age.value,
-
-    food:
-    food.value,
-
-    skill:
-    skill.value,
-
-    sport:
-    sport.value,
-
-    hobby:
-    hobby.value,
-
-    goal:
-    goal.value,
-
-    bio:
-    bio.value
-  });
-
-  saveBtn.innerText =
-  "Profile Saved ✅";
-
+profileForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
   saveBtn.disabled = true;
+  saveBtn.textContent = "Saving...";
 
-  setTimeout(()=>{
+  try {
+    await saveProfile({
+      username: usernameInput.value.trim(),
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      phone: phoneInput.value.trim(),
+      dob: dobInput.value,
+      age: ageInput.value.trim(),
+      food: foodInput.value.trim(),
+      skill: skillInput.value.trim(),
+      sport: sportInput.value.trim(),
+      hobby: hobbyInput.value.trim(),
+      goal: goalInput.value.trim(),
+      bio: bioInput.value.trim()
+    });
 
-    window.location.href =
-    "dashboard.html";
-
-  },1200);
-};
-
-/* LOGOUT */
-
-logoutBtn.onclick =
-async ()=>{
-
-  await logout();
-
-  location.href =
-  "index.html";
-};
+    showToast("Profile updated!");
+    saveBtn.textContent = "Saved";
+    setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 850);
+  } catch (err) {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save Profile";
+    showToast("Could not save profile. Please try again.");
+  }
+});

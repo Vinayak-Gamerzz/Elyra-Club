@@ -1,336 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="icon"
-type="image/png"
-href="assets/images/favicon.png">
-
-<title>Success - Elyra</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  min-height:100vh;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  overflow:hidden;
-
-  font-family:'Inter',sans-serif;
-
-  background:
-  radial-gradient(circle at top left, rgba(168,85,247,0.18), transparent 30%),
-  radial-gradient(circle at bottom right, rgba(103,232,249,0.18), transparent 30%),
-  linear-gradient(135deg,#0B1020,#111827,#0F172A);
-
-  position:relative;
-}
-
-/* GRID BG */
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-
-  background:
-  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-
-  background-size:40px 40px;
-
-  z-index:-10;
-}
-
-/* CARD */
-
-.success-card{
-
-  width:520px;
-
-  padding:60px 40px;
-
-  border-radius:36px;
-
-  text-align:center;
-
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  backdrop-filter:blur(20px);
-
-  position:relative;
-
-  overflow:hidden;
-}
-
-.success-card::before{
-  content:"";
-
-  position:absolute;
-  inset:0;
-
-  background:
-  linear-gradient(
-  135deg,
-  rgba(255,255,255,0.04),
-  transparent
-  );
-
-  pointer-events:none;
-}
-
-/* ICON */
-
-.circle{
-
-  width:120px;
-  height:120px;
-
-  margin:auto;
-
-  border-radius:50%;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  background:
-  linear-gradient(
-  135deg,
-  rgba(103,232,249,0.18),
-  rgba(168,85,247,0.18)
-  );
-
-  border:2px solid rgba(255,255,255,0.08);
-
-  animation:pop 0.6s ease;
-}
-
-.check{
-  font-size:52px;
-  color:#67E8F9;
-}
-
-/* TEXT */
-
-h1{
-  margin-top:30px;
-
-  font-size:52px;
-
-  font-family:'Orbitron';
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-p{
-  margin-top:18px;
-
-  color:#CBD5E1;
-
-  line-height:1.8;
-
-  font-size:17px;
-}
-
-/* BUTTON */
-
-.btn{
-
-  margin-top:32px;
-
-  padding:16px 34px;
-
-  border:none;
-
-  border-radius:999px;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA
-  );
-
-  color:black;
-
-  font-weight:700;
-
-  font-size:15px;
-
-  cursor:pointer;
-
-  transition:0.3s;
-}
-
-.btn:hover{
-
-  transform:
-  translateY(-4px)
-  scale(1.03);
-
-  box-shadow:
-  0 0 35px rgba(103,232,249,0.25);
-}
-
-/* GLOW */
-
-.glow{
-
-  position:absolute;
-
-  width:500px;
-  height:500px;
-
-  background:
-  radial-gradient(circle,
-  rgba(168,85,247,0.16),
-  transparent 70%);
-
-  filter:blur(90px);
-
-  z-index:-1;
-}
-
-/* ANIMATION */
-
-@keyframes pop{
-
-  from{
-    transform:scale(0.5);
-    opacity:0;
-  }
-
-  to{
-    transform:scale(1);
-    opacity:1;
-  }
-
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
-
-  .success-card{
-    width:92%;
-    padding:50px 25px;
-  }
-
-  h1{
-    font-size:38px;
-  }
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Welcome — Elyra Club</title>
+  <script>
+    if (localStorage.getItem('elyra-theme') === 'dark' || (!localStorage.getItem('elyra-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-
-<div class="glow"></div>
-
-<div class="success-card">
-
-  <div class="circle">
-    <div class="check">
-      ✔
+  <main class="auth-page" style="min-height: 100vh;">
+    <div class="auth-card" style="text-align: center;">
+      <div style="width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: flex; align-items: center; justify-content: center;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h1 id="title" style="margin-top: 18px;">You are in</h1>
+      <p id="desc" class="auth-sub">Opening your dashboard in 3s...</p>
+      <div style="margin-top: 20px; display: grid; gap: 10px;">
+        <a href="dashboard.html" class="btn btn-primary btn-lg" style="width: 100%;">Open Dashboard</a>
+        <a href="projects.html" class="btn btn-outline" style="width: 100%;">Browse Programs (46)</a>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <h1 id="title">
-    Success 🎉
-  </h1>
+  <script>
+    const type = localStorage.getItem("type");
+    const titleEl = document.getElementById("title");
+    const descEl = document.getElementById("desc");
+    if (type === "login") titleEl.textContent = "Welcome back to Elyra";
+    if (type === "join") titleEl.textContent = "Welcome to Elyra Club";
 
-  <p id="desc">
-    Redirecting to dashboard...
-  </p>
-
-  <button class="btn"
-  onclick="goDashboard()">
-
-    Enter Dashboard
-
-  </button>
-
-</div>
-
-<script>
-
-let seconds = 3;
-
-const desc =
-document.getElementById("desc");
-
-const interval = setInterval(()=>{
-
-  seconds--;
-
-  desc.innerText =
-  "Redirecting to dashboard in "
-  + seconds + "s";
-
-  if(seconds <= 0){
-
-    clearInterval(interval);
-
-    window.location.href =
-    "dashboard.html";
-  }
-
-},1000);
-
-function goDashboard(){
-
-  window.location.href =
-  "dashboard.html";
-}
-
-/* CUSTOM TEXT */
-
-const type =
-localStorage.getItem("type");
-
-if(type === "login"){
-
-  document.getElementById("title")
-  .innerText =
-  "Login Successful 👋";
-
-}else if(type === "join"){
-
-  document.getElementById("title")
-  .innerText =
-  "Joined Successfully 🎉";
-}
-
-</script>
-
+    let left = 3;
+    const timer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(timer);
+        window.location.href = "dashboard.html";
+      } else {
+        descEl.textContent = `Opening your dashboard in ${left}s...`;
+      }
+    }, 1000);
+  </script>
 </body>
 </html>

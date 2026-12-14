@@ -1,977 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="icon"
-type="image/png"
-href="assets/images/favicon.png">
-
-<title>Join Elyra</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:'Inter',sans-serif;
-  color:white;
-  overflow-x:hidden;
-
-  background:
-  radial-gradient(circle at top left, rgba(168,85,247,0.18), transparent 30%),
-  radial-gradient(circle at bottom right, rgba(103,232,249,0.18), transparent 30%),
-  linear-gradient(135deg,#0B1020,#111827,#0F172A);
-
-  min-height:100vh;
-}
-
-/* GRID BG */
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-
-  background:
-  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-
-  background-size:40px 40px;
-
-  z-index:-10;
-}
-
-/* ===== NAVBAR ===== */
-
-.navbar{
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:22px 6%;
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  background:rgba(10,15,30,0.78);
-
-  backdrop-filter:blur(18px);
-
-  border-bottom:1px solid rgba(255,255,255,0.08);
-
-  z-index:9999;
-}
-
-.logo-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-}
-
-.logo-img{
-  width:34px;
-}
-
-.logo-text{
-  font-size:24px;
-  font-family:'Orbitron';
-  font-weight:700;
-
-  background:linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:26px;
-  list-style:none;
-}
-
-.nav-links a{
-  text-decoration:none;
-  color:#CBD5E1;
-
-  font-size:15px;
-  font-weight:500;
-
-  transition:0.3s;
-
-  position:relative;
-}
-
-.nav-links a::after{
-  content:"";
-  position:absolute;
-
-  left:0;
-  bottom:-5px;
-
-  width:0%;
-  height:2px;
-
-  background:#67E8F9;
-
-  transition:0.3s;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.nav-links a:hover{
-  color:#67E8F9;
-}
-
-/* ===== DROPDOWN ===== */
-
-.dropdown{
-  position:relative;
-}
-
-.dropdown-menu{
-  position:absolute;
-  top:100%;
-  left:0;
-
-  background:rgba(15,20,35,0.92);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:16px;
-
-  display:none;
-
-  padding:10px;
-
-  min-width:210px;
-
-  backdrop-filter:blur(16px);
-
-  z-index:99999;
-
-  margin-top:8px;
-
-  transform:translateY(10px);
-
-  transition:0.25s ease;
-}
-
-.dropdown::after{
-
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  top:100%;
-
-  width:100%;
-  height:20px;
-}
-
-.dropdown-menu li{
-  list-style:none;
-}
-
-.dropdown-menu a{
-  display:block;
-
-  padding:12px 14px;
-
-  color:#CBD5E1;
-
-  border-radius:10px;
-
-  transition:0.3s;
-}
-
-.dropdown-menu a:hover{
-  color:#67E8F9;
-
-  background:
-  rgba(103,232,249,0.08);
-
-  transform:translateX(4px);
-}
-
-.dropdown:hover .dropdown-menu{
-  display:block;
-}
-
-/* ===== BUTTONS ===== */
-
-.btn-primary{
-  padding:12px 24px;
-  border-radius:999px;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA
-  );
-
-  color:black !important;
-  font-weight:700;
-}
-
-.btn-secondary{
-  padding:12px 24px;
-  border-radius:999px;
-
-  border:1px solid #67E8F9;
-
-  color:#67E8F9 !important;
-}
-
-/* ===== FLOATING FLAG ===== */
-
-.hackclub-flag{
-  position:fixed;
-
-  top:78px;
-  left:0;
-
-  width:250px;
-
-  z-index:999;
-
-  animation:floatFlag 3s ease-in-out infinite;
-}
-
-@keyframes floatFlag{
-
-  0%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-  50%{
-    transform:translateY(10px) rotate(2deg);
-  }
-
-  100%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-}
-
-/* ===== CONTAINER ===== */
-
-.container{
-  min-height:100vh;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  padding:140px 20px 80px;
-}
-
-/* ===== BOX ===== */
-
-.box{
-  width:450px;
-
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  backdrop-filter:blur(20px);
-
-  border-radius:32px;
-
-  padding:40px;
-
-  position:relative;
-
-  overflow:hidden;
-}
-
-.box::before{
-  content:"";
-
-  position:absolute;
-  inset:0;
-
-  background:
-  linear-gradient(
-  135deg,
-  rgba(255,255,255,0.04),
-  transparent
-  );
-
-  pointer-events:none;
-}
-
-.box h2{
-  font-size:42px;
-
-  font-family:'Orbitron';
-
-  margin-bottom:30px;
-
-  text-align:center;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-/* ===== INPUTS ===== */
-
-input{
-  width:100%;
-
-  padding:15px;
-
-  margin-bottom:18px;
-
-  border:none;
-
-  border-radius:16px;
-
-  background:rgba(255,255,255,0.06);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  color:white;
-
-  font-size:15px;
-
-  outline:none;
-}
-
-input::placeholder{
-  color:#94A3B8;
-}
-
-/* ===== SKILLS ===== */
-
-.skills-title{
-  margin:20px 0 14px;
-
-  color:#67E8F9;
-
-  font-weight:700;
-}
-
-.skills-box{
-  display:grid;
-  gap:14px;
-
-  margin-bottom:24px;
-}
-
-.skill-card{
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:18px;
-
-  padding:16px;
-
-  cursor:pointer;
-
-  transition:0.3s;
-
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.skill-card:hover{
-  transform:translateY(-4px);
-
-  border-color:#67E8F9;
-
-  box-shadow:
-  0 0 25px rgba(103,232,249,0.12);
-}
-
-.skill-card input{
-  width:auto;
-  margin:0;
-}
-
-/* ===== BUTTON ===== */
-
-button{
-  width:100%;
-
-  padding:16px;
-
-  border:none;
-
-  border-radius:999px;
-
-  background:
-  linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA
-  );
-
-  color:black;
-
-  font-size:16px;
-
-  font-weight:700;
-
-  cursor:pointer;
-
-  transition:0.3s;
-}
-
-button:hover{
-  transform:translateY(-4px);
-
-  box-shadow:
-  0 0 30px rgba(103,232,249,0.2);
-}
-
-/* ===== MESSAGE ===== */
-
-#msg{
-  margin-top:16px;
-  text-align:center;
-  color:#F87171;
-}
-
-/* ===== MOBILE ===== */
-
-@media(max-width:600px){
-
-  .box{
-    width:100%;
-    padding:30px;
-  }
-
-  .nav-links{
-    gap:12px;
-  }
-
-  .nav-links a{
-    font-size:12px;
-  }
-
-}
-
-.footer {
-    background: #050816;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding: 60px 8% 25px;
-    margin-top: 100px;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-}
-
-.footer-brand h2 {
-    font-size: 2rem;
-    color: #fff;
-    margin-bottom: 10px;
-}
-
-.footer-brand p {
-    color: #b8b8d4;
-    line-height: 1.6;
-}
-
-.footer-desc {
-    margin-top: 12px;
-    max-width: 350px;
-}
-
-.footer-links h3 {
-    color: #fff;
-    margin-bottom: 15px;
-    font-size: 1.1rem;
-}
-
-.footer-links a {
-    display: block;
-    color: #b8b8d4;
-    text-decoration: none;
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: #7c8cff;
-    transform: translateX(5px);
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    margin-top: 40px;
-    padding-top: 20px;
-    text-align: center;
-    color: #8d8da5;
-    font-size: 0.95rem;
-}
-
-.footer-bottom p:last-child {
-    margin-top: 8px;
-    color: #7c8cff;
-}
-
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Elyra Club</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <script>
+    if (localStorage.getItem('elyra-theme') === 'dark' || (!localStorage.getItem('elyra-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
     }
-
-    .footer-desc {
-        margin: auto;
-    }
-}
-
-/* ELYRA CLUB FLAG */
-
-.elyraclub-flag{
-  position:fixed;
-
-  top:40px;
-  left:1250px;
-
-  width:250px;
-
-  z-index:9999;
-
-  animation:floatFlag 3s ease-in-out infinite;
-}
-
-/* FLOAT ANIMATION */
-
-@keyframes floatFlag{
-
-  0%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-  50%{
-    transform:translateY(10px) rotate(2deg);
-  }
-
-  100%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-}
-
-.elyraclub-flag::before{
-  content:"";
-  position:absolute;
-  top:-40px;
-  left:30px;
-
-  width:2px;
-  height:45px;
-
-  background:white;
-}
-
-</style>
-
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-
-<!-- HACK CLUB FLAG -->
-
-<a href="https://hackclub.com"
-target="_blank">
-
-  <img
-  src="assets/images/hackclub-flag.png"
-  class="hackclub-flag">
-
-</a>
-
-<!--Elyra Club's Floting Logo-->
-
-<img
-  src="assets/images/elyra-logo.png"
-  class="elyraclub-flag">
-
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-  <a href="index.html" class="logo-wrap">
-    <img src="assets/images/elyra-logo.png" class="logo-img">
-    <span class="logo-text">ELYRA</span>
+  <a class="hc-flag" href="https://hackclub.com" target="_blank" rel="noopener noreferrer" aria-label="Hack Club">
+    <img src="assets/images/hackclub-flag.png" alt="Hack Club">
   </a>
 
-  <ul class="nav-links">
-
-    <li><a href="about.html">About</a></li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="founders.html">Founders</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-
-    <li class="dropdown">
-
-      <a href="#">Skill Arenas ▾</a>
-
-      <ul class="dropdown-menu">
-
-        <li><a href="helix-lab.html">Helix Lab</a></li>
-        <li><a href="nexus-forge.html">Nexus Forge</a></li>
-        <li><a href="appocalypse.html">Appocalypse</a></li>
-        <li><a href="aether-arena.html">Aether Arena</a></li>
-
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="projects.html">Programs</a></li>
+        <li><a class="nav-link" href="events.html">Events</a></li>
+        <li><a class="nav-link" href="team.html">Team</a></li>
+        <li><a class="nav-link" href="founders.html">Founders</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-drop-btn">Skill Arenas &#9662;</button>
+          <div class="dropdown-box">
+            <a href="nexus-forge.html">Nexus Forge <span>Web</span></a>
+            <a href="helix-lab.html">Helix Lab <span>Hardware</span></a>
+            <a href="appocalypse.html">Appocalypse <span>Apps &amp; CLI</span></a>
+            <a href="aether-arena.html">Aether Arena <span>Games</span></a>
+          </div>
+        </li>
       </ul>
-
-    </li>
-
-    <li id="dashboardLink" style="display:none;">
-      <a href="dashboard.html">Dashboard</a>
-    </li>
-
-    <li id="joinBtn">
-      <a href="join.html" class="btn-secondary">
-        Join
-      </a>
-    </li>
-
-    <li id="loginBtn">
-      <a href="login.html" class="btn-primary">
-        Login
-      </a>
-    </li>
-
-    <li id="logoutBtn" style="display:none;">
-      <a href="#">Logout</a>
-    </li>
-
-  </ul>
-
-</nav>
-
-<!-- FORM -->
-
-<div class="container">
-
-  <div class="box">
-
-    <h2>Join Elyra</h2>
-
-    <form id="joinForm">
-
-      <input type="text"
-      id="name"
-      placeholder="Full Name"
-      required>
-
-      <input type="text"
-      id="age"
-      placeholder="Age"
-      required>
-
-      <input type="email"
-      id="email"
-      placeholder="Email"
-      required>
-
-      <input type="text"
-      id="phone"
-      placeholder="Phone"
-      required>
-
-      <input type="text"
-      id="school"
-      placeholder="School"
-      required>
-
-      <input type="text"
-      id="class"
-      placeholder="Class"
-      required>
-
-      <input type="text"
-      id="city"
-      placeholder="City"
-      required>
-
-      <!-- SKILLS -->
-
-      <p class="skills-title">
-        Choose Your Skills
-      </p>
-
-      <div class="skills-box">
-
-        <label class="skill-card">
-          <input type="checkbox" value="web">
-          💻 Web Development
-        </label>
-
-        <label class="skill-card">
-          <input type="checkbox" value="app">
-          📱 App Development
-        </label>
-
-        <label class="skill-card">
-          <input type="checkbox" value="game">
-          🎮 Game Development
-        </label>
-
-        <label class="skill-card">
-          <input type="checkbox" value="robotics">
-          🤖 Robotics
-        </label>
-
-        <input type="password"
-      id="password"
-      placeholder="Password"
-      required>
-
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+        <a href="join.html" class="btn btn-outline btn-sm auth-guest">Join Club</a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest">Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-member hidden">Dashboard</a>
+        <a href="profile.html" class="btn btn-outline btn-sm auth-member hidden">Profile</a>
+        <button type="button" class="btn btn-outline btn-sm auth-member logout-trigger hidden">Logout</button>
+        <button type="button" class="icon-btn hamburger" id="menuBtn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileMenu">
+      <a href="about.html">About</a><a href="projects.html">Hack Club Programs</a><a href="events.html">Events</a><a href="team.html">Team</a><a href="founders.html">Founders</a><a href="gallery.html">Gallery</a>
+      <a href="nexus-forge.html">Nexus Forge</a><a href="helix-lab.html">Helix Lab</a><a href="appocalypse.html">Appocalypse</a><a href="aether-arena.html">Aether Arena</a>
+      <div class="mobile-drawer-btns">
+        <a href="join.html" class="btn btn-outline btn-sm auth-guest">Join Club</a><a href="login.html" class="btn btn-primary btn-sm auth-guest">Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-member hidden">Dashboard</a><button type="button" class="btn btn-outline btn-sm auth-member logout-trigger hidden">Logout</button>
+      </div>
+    </div>
+  </header>
 
-      <button type="submit">
-        Join Elyra
-      </button>
+  <main class="auth-page">
+    <div class="auth-card" style="max-width: 560px;">
+      <h1>Join Elyra Club</h1>
+      <p class="auth-sub">Create your member account to track Hack Club builds, daily streaks, and club submissions.</p>
 
-    </form>
+      <form id="joinForm" class="form-stack">
+        <div class="form-row">
+          <div class="field"><label for="name">Full Name</label><input class="input" type="text" id="name" placeholder="Your full name" required autocomplete="name"></div>
+          <div class="field"><label for="username">Username</label><input class="input" type="text" id="username" placeholder="builder_handle" required autocomplete="username"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="email">Email</label><input class="input" type="email" id="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="phone">Phone</label><input class="input" type="tel" id="phone" placeholder="Phone number" required autocomplete="tel"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="age">Age</label><input class="input" type="number" id="age" min="10" max="25" placeholder="16" required></div>
+          <div class="field"><label for="class">Grade / Class</label><input class="input" type="text" id="class" placeholder="11th Grade" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="school">School</label><input class="input" type="text" id="school" placeholder="Your school name" required></div>
+          <div class="field"><label for="city">City</label><input class="input" type="text" id="city" placeholder="Your city" required></div>
+        </div>
 
-    <p id="msg"></p>
+        <div class="field">
+          <label>Skill Arenas</label>
+          <div class="skill-checks">
+            <label class="skill-check"><input type="checkbox" value="web"><span>Web Development</span></label>
+            <label class="skill-check"><input type="checkbox" value="app"><span>App Development</span></label>
+            <label class="skill-check"><input type="checkbox" value="game"><span>Game Development</span></label>
+            <label class="skill-check"><input type="checkbox" value="robotics"><span>Robotics &amp; Hardware</span></label>
+          </div>
+        </div>
 
-  </div>
+        <div class="field">
+          <label for="password">Password (min 6 characters)</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="password" minlength="6" placeholder="Create a password" required autocomplete="new-password">
+            <button type="button" class="pw-toggle" id="toggleJoinPw" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
 
-</div>
+        <div id="msg" class="form-msg"></div>
+        <button type="submit" id="submitJoinBtn" class="btn btn-primary btn-lg" style="width: 100%;">Create Member Account</button>
+      </form>
 
-<footer class="footer">
-  <div class="footer-container">
-
-    <div class="footer-brand">
-      <h2>Elyra Club</h2>
-      <p>Build • Learn • Create</p>
-      <p class="footer-desc">
-        A teen-led innovation community powered by Hack Club.
+      <p style="margin-top: 18px; text-align: center; font-size: 14px; color: var(--muted);">
+        Already have an account? <a href="login.html" style="color: var(--brand); font-weight: 600;">Login here</a>
       </p>
     </div>
+  </main>
 
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <a href="about.html">About</a>
-      <a href="events.html">Events</a>
-      <a href="team.html">Team</a>
-      <a href="founders.html">Founders</a>
-      <a href="https://hackclub.com/conduct">Code Of Conduct</a>
-      <a href="https://hackclub.com/privacy-and-terms">Privacy and Terms</a>
-      <a href="https://hackclub.com/safety">Safety</a>
-      <a href="https://hackclub.com/safeguarding">SafeGuarding</a>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></div>
+          <p class="footer-desc">Student-run Hack Club chapter. 40+ builders shipping real websites, hardware, apps, and games.</p>
+        </div>
+        <div class="footer-col"><h3>Club</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Programs (46)</a></li><li><a href="events.html">Events</a></li><li><a href="team.html">Team</a></li><li><a href="founders.html">Founders</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h3>Skill Arenas</h3><ul><li><a href="nexus-forge.html">Nexus Forge</a></li><li><a href="helix-lab.html">Helix Lab</a></li><li><a href="appocalypse.html">Appocalypse</a></li><li><a href="aether-arena.html">Aether Arena</a></li></ul></div>
+        <div class="footer-col"><h3>Connect &amp; Policy</h3><ul><li><a href="https://www.instagram.com/official_elyraclub" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.linkedin.com/in/elyra-club-1212ba417/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/elyra-club-hc" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:elyraclub@gmail.com">elyraclub@gmail.com</a></li><li><a href="https://hackclub.com/conduct" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li><li><a href="https://hackclub.com/privacy-and-terms" target="_blank" rel="noopener noreferrer">Privacy &amp; Terms</a></li><li><a href="https://hackclub.com/safety" target="_blank" rel="noopener noreferrer">Safety</a></li><li><a href="https://hackclub.com/safeguarding" target="_blank" rel="noopener noreferrer">Safeguarding</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Elyra Club &bull; Powered by Hack Club</span>
+        <span>Build &bull; Learn &bull; Ship</span>
+      </div>
     </div>
+  </footer>
 
-    <div class="footer-links">
-      <h3>Skill Arenas</h3>
-      <a href="nexus-forge.html">Nexus Forge</a>
-      <a href="helix-lab.html">Helix Lab</a>
-      <a href="appocalypse.html">Appocalypse</a>
-      <a href="aether-arena.html">Aether Arena</a>
-    </div>
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    import { authState, registerMember, formatAuthError } from "./js/firebase.js";
 
-    <div class="footer-links">
-      <h3>Connect</h3>
-      <a href="https://www.instagram.com/official_elyraclub" target="_blank">Instagram</a>
-      <a href="https://www.linkedin.com/in/elyra-club-1212ba417/?isSelfProfile=true" target="_blank">LinkedIn</a>
-      <a href="https://github.com/elyra-club-hc" target="_blank">GitHub</a>
-      <a href="mailto:elyraclub@gmail.com">elyra.club@gmail.com</a>
-    </div>
+    const form = document.getElementById("joinForm");
+    const msg = document.getElementById("msg");
+    const submitBtn = document.getElementById("submitJoinBtn");
+    const pwInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggleJoinPw");
 
-  </div>
+    toggleBtn.addEventListener("click", () => {
+      const next = pwInput.type === "password" ? "text" : "password";
+      pwInput.type = next;
+      toggleBtn.setAttribute("aria-label", next === "text" ? "Hide password" : "Show password");
+    });
 
-  <div class="footer-bottom">
-    <p>© 2026 Elyra Club • Powered by Hack Club </p>
-    <p>From ideas to reality.</p>
-  </div>
-</footer>
+    let submitting = false;
+    authState((user) => {
+      if (user && !submitting) window.location.href = "dashboard.html";
+    });
 
-<!-- FIREBASE -->
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.className = "form-msg";
+      msg.textContent = "";
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account...";
 
-<script type="module">
+      const skills = Array.from(document.querySelectorAll(".skill-checks input:checked")).map((el) => el.value);
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-
-import {
-getFirestore,
-setDoc,
-doc
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
-
-const firebaseConfig = {
-
-  apiKey: "AIzaSyDi1ND91tW2RP23926SoY6j9GX9vKGCSOQ",
-
-  authDomain:
-  "nova-club-vinayak.firebaseapp.com",
-
-  projectId:
-  "nova-club-vinayak",
-
-  storageBucket:
-  "nova-club-vinayak.firebasestorage.app",
-
-  messagingSenderId:
-  "515398263626",
-
-  appId:
-  "1:515398263626:web:bbf69430e0f960f48617b3"
-
-};
-
-const app = initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-
-const db = getFirestore(app);
-
-const form =
-document.getElementById("joinForm");
-
-form.addEventListener("submit",
-async(e)=>{
-
-  e.preventDefault();
-
-  const name =
-  document.getElementById("name").value;
-
-  const age =
-  document.getElementById("age").value;
-
-  const email =
-  document.getElementById("email").value;
-
-  const phone =
-  document.getElementById("phone").value;
-
-  const className =
-  document.getElementById("class").value;
-
-  const school =
-  document.getElementById("school").value;
-
-  const city =
-  document.getElementById("city").value;
-
-  const password =
-  document.getElementById("password").value;
-
-  
-
-  
-
-  const skills =
-  Array.from(
-  document.querySelectorAll(".skills-box input:checked")
-  ).map(el=>el.value);
-
-  try{
-
-    const userCred =
-    await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    await setDoc(
-      doc(db,"members",userCred.user.uid),
-      {
-        name,
-        age,
-        email,
-        phone,
-        className,
-        school,
-        city,
-        skills
+      try {
+        await registerMember({
+          name: document.getElementById("name").value.trim(),
+          username: document.getElementById("username").value.trim(),
+          age: document.getElementById("age").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          className: document.getElementById("class").value.trim(),
+          school: document.getElementById("school").value.trim(),
+          city: document.getElementById("city").value.trim(),
+          skills,
+          password: pwInput.value
+        });
+        localStorage.setItem("type", "join");
+        window.location.href = "success.html";
+      } catch (err) {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Member Account";
+        msg.className = "form-msg error";
+        msg.textContent = formatAuthError(err);
       }
-    );
-
-    localStorage.setItem("type","join");
-
-    window.location.href="success.html";
-
-  }catch(error){
-
-    document.getElementById("msg").innerText =
-    error.message;
-
-  }
-
-});
-
-</script>
-
-<script>
-
-  onAuthStateChanged(auth,(user)=>{
-
-  if(user){
-
-    loginBtn.style.display="none";
-    joinBtn.style.display="none";
-
-    dashboardLink.style.display="block";
-    logoutBtn.style.display="block";
-
-  }else{
-
-    loginBtn.style.display="block";
-    joinBtn.style.display="block";
-
-    dashboardLink.style.display="none";
-    logoutBtn.style.display="none";
-  }
-
-});
-
-logoutBtn.onclick = async ()=>{
-
-  await signOut(auth);
-
-  location.href="index.html";
-};
-
-</script>
-
+    });
+  </script>
 </body>
 </html>

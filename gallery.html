@@ -1,902 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="icon"
-type="image/png"
-href="assets/images/favicon.png">
-
-<title>Gallery - Elyra</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-/* ===== GLOBAL ===== */
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:'Inter',sans-serif;
-  color:#E5E7EB;
-  overflow-x:hidden;
-  padding-top:110px;
-
-  background:
-    radial-gradient(circle at top left, rgba(139,92,246,0.22), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(103,232,249,0.18), transparent 30%),
-    linear-gradient(135deg,#0B1020,#111827,#0F172A);
-
-  background-attachment:fixed;
-
-  position:relative;
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-
-  background:
-  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-
-  background-size:40px 40px;
-
-  pointer-events:none;
-
-  z-index:-10;
-}
-
-/* ===== NAVBAR ===== */
-
-.navbar{
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:22px 6%;
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  background:rgba(10,15,30,0.78);
-
-  backdrop-filter:blur(18px);
-
-  border-bottom:1px solid rgba(255,255,255,0.08);
-
-  z-index:99999;
-}
-
-.logo-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-}
-
-.logo-img{
-  width:34px;
-}
-
-.logo-text{
-  font-size:24px;
-  font-family:'Orbitron';
-  font-weight:700;
-
-  background:linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:26px;
-  list-style:none;
-}
-
-.nav-links a{
-  text-decoration:none;
-  color:#CBD5E1;
-
-  font-size:15px;
-  font-weight:500;
-
-  transition:0.3s;
-
-  position:relative;
-}
-
-.nav-links a::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:-5px;
-  width:0%;
-  height:2px;
-  background:#67E8F9;
-  transition:0.3s;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.nav-links a:hover{
-  color:#67E8F9;
-}
-
-/* ===== DROPDOWN ===== */
-
-.dropdown{
-  position:relative;
-}
-
-.dropdown-menu{
-  position:absolute;
-  top:100%;
-  left:0;
-
-  background:rgba(15,20,35,0.92);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  border-radius:16px;
-
-  display:none;
-
-  padding:10px;
-
-  min-width:210px;
-
-  backdrop-filter:blur(16px);
-
-  z-index:99999;
-
-  margin-top:8px;
-
-  transform:translateY(10px);
-
-  transition:0.25s ease;
-}
-
-.dropdown::after{
-
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  top:100%;
-
-  width:100%;
-  height:20px;
-}
-
-.dropdown-menu li{
-  list-style:none;
-}
-
-.dropdown-menu a{
-  display:block;
-  padding:12px 14px;
-  color:#CBD5E1;
-  border-radius:10px;
-  transition:0.3s;
-}
-
-.dropdown-menu a:hover{
-  color:#67E8F9;
-  background:rgba(103,232,249,0.08);
-  transform:translateX(4px);
-}
-
-.dropdown:hover .dropdown-menu{
-  display:block;
-}
-
-/* ===== BACK BTN ===== */
-
-.back-btn{
-  position:fixed;
-
-  top:120px;
-  left:30px;
-
-  padding:12px 24px;
-
-  border:none;
-
-  border-radius:999px;
-
-  background:rgba(255,255,255,0.06);
-
-  backdrop-filter:blur(12px);
-
-  color:#67E8F9;
-
-  cursor:pointer;
-
-  transition:0.3s;
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  z-index:9999;
-}
-
-.back-btn:hover{
-  transform:translateY(-3px);
-}
-
-/* ===== HERO ===== */
-
-.hero{
-  text-align:center;
-  padding:30px 20px;
-}
-
-.hero h1{
-  font-size:68px;
-
-  font-family:'Orbitron';
-
-  background:linear-gradient(
-  90deg,
-  #67E8F9,
-  #A78BFA,
-  #F472B6
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-
-  margin-bottom:18px;
-}
-
-.hero p{
-  color:#CBD5E1;
-  font-size:18px;
-}
-
-/* ===== GALLERY ===== */
-
-.gallery{
-  width:88%;
-  margin:auto;
-
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-
-  gap:35px;
-
-  padding:40px 0 80px;
-}
-
-@media(max-width:768px){
-
-  .gallery{
-    grid-template-columns:1fr;
-  }
-
-  .hero h1{
-    font-size:48px;
-  }
-
-}
-
-/* ===== ITEM ===== */
-
-.gallery-item{
-  position:relative;
-
-  overflow:hidden;
-
-  border-radius:28px;
-
-  background:rgba(255,255,255,0.05);
-
-  border:1px solid rgba(255,255,255,0.08);
-
-  backdrop-filter:blur(14px);
-
-  cursor:pointer;
-
-  transition:0.35s ease;
-}
-
-.gallery-item:hover{
-  transform:translateY(-8px);
-
-  box-shadow:
-  0 0 35px rgba(103,232,249,0.12);
-}
-
-.gallery-item img{
-  width:100%;
-  height:420px;
-
-  object-fit:cover;
-
-  display:block;
-
-  transition:0.4s;
-}
-
-.gallery-item:hover img{
-  transform:scale(1.05);
-}
-
-/* ===== TEXT ===== */
-
-.gallery-text{
-  position:absolute;
-
-  bottom:0;
-  left:0;
-
-  width:100%;
-
-  padding:18px;
-
-  background:
-  linear-gradient(
-  to top,
-  rgba(0,0,0,0.85),
-  transparent
-  );
-
-  color:white;
-
-  font-size:15px;
-
-  font-weight:500;
-}
-
-/* ===== LIGHTBOX ===== */
-
-#lightbox{
-  position:fixed;
-  inset:0;
-
-  background:rgba(0,0,0,0.92);
-
-  display:none;
-
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
-
-  z-index:999999;
-}
-
-#lightbox img{
-  max-width:85%;
-  max-height:80%;
-
-  border-radius:20px;
-
-  border:1px solid rgba(255,255,255,0.08);
-}
-
-#lightbox-text{
-  margin-top:20px;
-
-  color:#E5E7EB;
-
-  font-size:18px;
-}
-
-#close{
-  position:absolute;
-
-  top:25px;
-  right:35px;
-
-  font-size:42px;
-
-  color:white;
-
-  cursor:pointer;
-}
-
-.footer {
-    background: #050816;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding: 60px 8% 25px;
-    margin-top: 100px;
-    clear: both;
-    width: 100%;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-}
-
-.footer-brand h2 {
-    font-size: 2rem;
-    color: #fff;
-    margin-bottom: 10px;
-}
-
-.footer-brand p {
-    color: #b8b8d4;
-    line-height: 1.6;
-}
-
-.footer-desc {
-    margin-top: 12px;
-    max-width: 350px;
-}
-
-.footer-links h3 {
-    color: #fff;
-    margin-bottom: 15px;
-    font-size: 1.1rem;
-}
-
-.footer-links a {
-    display: block;
-    color: #b8b8d4;
-    text-decoration: none;
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: #7c8cff;
-    transform: translateX(5px);
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    margin-top: 40px;
-    padding-top: 20px;
-    text-align: center;
-    color: #8d8da5;
-    font-size: 0.95rem;
-}
-
-.footer-bottom p:last-child {
-    margin-top: 8px;
-    color: #7c8cff;
-}
-
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Elyra Club</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <script>
+    if (localStorage.getItem('elyra-theme') === 'dark' || (!localStorage.getItem('elyra-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
     }
-
-    .footer-desc {
-        margin: auto;
-    }
-}
-
-/* ELYRA CLUB FLAG */
-
-.elyraclub-flag{
-  position:fixed;
-
-  top:40px;
-  left:1250px;
-
-  width:250px;
-
-  z-index:9999;
-
-  animation:floatFlag 3s ease-in-out infinite;
-}
-
-/* FLOAT ANIMATION */
-
-@keyframes floatFlag{
-
-  0%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-  50%{
-    transform:translateY(10px) rotate(2deg);
-  }
-
-  100%{
-    transform:translateY(0px) rotate(-2deg);
-  }
-
-}
-
-.elyraclub-flag::before{
-  content:"";
-  position:absolute;
-  top:-40px;
-  left:30px;
-
-  width:2px;
-  height:45px;
-
-  background:white;
-}
-
-</style>
-
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-  <a href="index.html" class="logo-wrap">
-    <img src="assets/images/elyra-logo.png" class="logo-img">
-    <span class="logo-text">ELYRA</span>
+  <a class="hc-flag" href="https://hackclub.com" target="_blank" rel="noopener noreferrer" aria-label="Hack Club">
+    <img src="assets/images/hackclub-flag.png" alt="Hack Club">
   </a>
 
-  <ul class="nav-links">
-
-    <li><a href="about.html">About</a></li>
-
-    <li><a href="events.html">Events</a></li>
-
-    <li><a href="team.html">Team</a></li>
-
-    <li><a href="founders.html">Founders</a></li>
-
-    <li><a href="gallery.html">Gallery</a></li>
-
-    <li class="dropdown">
-
-      <a href="#">Skill Arenas ▾</a>
-
-      <ul class="dropdown-menu">
-
-        <li><a href="helix-lab.html">Helix Lab</a></li>
-
-        <li><a href="nexus-forge.html">Nexus Forge</a></li>
-
-        <li><a href="appocalypse.html">Appocalypse</a></li>
-
-        <li><a href="aether-arena.html">Aether Arena</a></li>
-
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="projects.html">Programs</a></li>
+        <li><a class="nav-link" href="events.html">Events</a></li>
+        <li><a class="nav-link" href="team.html">Team</a></li>
+        <li><a class="nav-link" href="founders.html">Founders</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-drop-btn">Skill Arenas &#9662;</button>
+          <div class="dropdown-box">
+            <a href="nexus-forge.html">Nexus Forge <span>Web</span></a>
+            <a href="helix-lab.html">Helix Lab <span>Hardware</span></a>
+            <a href="appocalypse.html">Appocalypse <span>Apps &amp; CLI</span></a>
+            <a href="aether-arena.html">Aether Arena <span>Games</span></a>
+          </div>
+        </li>
       </ul>
-
-    </li>
-
-    <li id="dashboardLink" style="display:none;">
-      <a href="dashboard.html">Dashboard</a>
-    </li>
-
-    <li id="joinBtn">
-      <a href="join.html">Join</a>
-    </li>
-
-    <li id="loginBtn">
-      <a href="login.html">Login</a>
-    </li>
-
-    <li id="logoutBtn" style="display:none;">
-      <a href="#">Logout</a>
-    </li>
-
-  </ul>
-
-</nav>
-
-<!--Elyra Club's Floting Logo-->
-
-<img
-  src="assets/images/elyra-logo.png"
-  class="elyraclub-flag">
-
-<!-- BACK -->
-
-<button class="back-btn"
-onclick="location.href='index.html'">
-← Back
-</button>
-
-<!-- HERO -->
-
-<div class="hero">
-
-  <h1>Gallery</h1>
-
-  <p>
-    Moments, builds & memories 📸
-  </p>
-
-</div>
-
-<!-- GALLERY -->
-
-<div class="gallery">
-
-  <!-- IMAGE 1 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img1.jpeg">
-
-    <div class="gallery-text">
-      Website in making!! Yayy 🚀
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+        <a href="join.html" class="btn btn-outline btn-sm auth-guest">Join Club</a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest">Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-member hidden">Dashboard</a>
+        <a href="profile.html" class="btn btn-outline btn-sm auth-member hidden">Profile</a>
+        <button type="button" class="btn btn-outline btn-sm auth-member logout-trigger hidden">Logout</button>
+        <button type="button" class="icon-btn hamburger" id="menuBtn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
+    <div class="mobile-drawer" id="mobileMenu">
+      <a href="about.html">About</a><a href="projects.html">Hack Club Programs</a><a href="events.html">Events</a><a href="team.html">Team</a><a href="founders.html">Founders</a><a href="gallery.html">Gallery</a>
+      <a href="nexus-forge.html">Nexus Forge</a><a href="helix-lab.html">Helix Lab</a><a href="appocalypse.html">Appocalypse</a><a href="aether-arena.html">Aether Arena</a>
+      <div class="mobile-drawer-btns">
+        <a href="join.html" class="btn btn-outline btn-sm auth-guest">Join Club</a><a href="login.html" class="btn btn-primary btn-sm auth-guest">Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-member hidden">Dashboard</a><button type="button" class="btn btn-outline btn-sm auth-member logout-trigger hidden">Logout</button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Club Gallery</h1>
+        <p class="page-lead">Photos from our coding sessions, Hack Club Boba Drops workshops, and demo days.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-card" data-title="Building the club portal">
+            <img src="assets/gallery/img1.jpeg" alt="VS Code portal development">
+            <div class="gallery-cap">Building the club portal <span class="mono">Code</span></div>
+          </div>
+          <div class="gallery-card" data-title="Boba workshop rewards">
+            <img src="assets/gallery/img 3.jpeg" alt="Boba workshop snacks">
+            <div class="gallery-cap">Boba workshop rewards <span class="mono">Workshop</span></div>
+          </div>
+          <div class="gallery-card" data-title="Pizza after shipping">
+            <img src="assets/gallery/img 4.jpeg" alt="Pizza after shipping websites">
+            <div class="gallery-cap">Pizza after shipping <span class="mono">Celebration</span></div>
+          </div>
+          <div class="gallery-card" data-title="Boba Drops night">
+            <img src="assets/gallery/img 5.jpeg" alt="Boba Drops pizza boxes">
+            <div class="gallery-cap">Boba Drops night <span class="mono">Hack Club</span></div>
+          </div>
+          <div class="gallery-card" data-title="Weekend build meetup">
+            <img src="assets/gallery/img 6.jpeg" alt="Members collaborating at workshop">
+            <div class="gallery-cap">Weekend build meetup <span class="mono">Session</span></div>
+          </div>
+          <div class="gallery-card" data-title="Club table wrap-up">
+            <img src="assets/gallery/img 7.jpeg" alt="Club wrap-up table">
+            <div class="gallery-cap">Club table wrap-up <span class="mono">Community</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="lightbox">
+    <div class="modal-panel lightbox-panel">
+      <img class="lightbox-img" id="lightboxImg" alt="Gallery photo">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle" style="font-weight: 600;"></span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="prevPhoto">Prev</button>
+          <button type="button" class="btn btn-outline btn-sm" id="nextPhoto">Next</button>
+          <button type="button" class="btn btn-primary btn-sm" id="closeLightbox">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- IMAGE 2 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img2.jpeg">
-
-    <div class="gallery-text">
-      Creative build session ✨
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="assets/images/elyra-logo.png" alt="Elyra Club"><span>Elyra Club</span></div>
+          <p class="footer-desc">Student-run Hack Club chapter. 40+ builders shipping real websites, hardware, apps, and games.</p>
+        </div>
+        <div class="footer-col"><h3>Club</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Programs (46)</a></li><li><a href="events.html">Events</a></li><li><a href="team.html">Team</a></li><li><a href="founders.html">Founders</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h3>Skill Arenas</h3><ul><li><a href="nexus-forge.html">Nexus Forge</a></li><li><a href="helix-lab.html">Helix Lab</a></li><li><a href="appocalypse.html">Appocalypse</a></li><li><a href="aether-arena.html">Aether Arena</a></li></ul></div>
+        <div class="footer-col"><h3>Connect &amp; Policy</h3><ul><li><a href="https://www.instagram.com/official_elyraclub" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.linkedin.com/in/elyra-club-1212ba417/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/elyra-club-hc" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:elyraclub@gmail.com">elyraclub@gmail.com</a></li><li><a href="https://hackclub.com/conduct" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li><li><a href="https://hackclub.com/privacy-and-terms" target="_blank" rel="noopener noreferrer">Privacy &amp; Terms</a></li><li><a href="https://hackclub.com/safety" target="_blank" rel="noopener noreferrer">Safety</a></li><li><a href="https://hackclub.com/safeguarding" target="_blank" rel="noopener noreferrer">Safeguarding</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Elyra Club &bull; Powered by Hack Club</span>
+        <span>Build &bull; Learn &bull; Ship</span>
+      </div>
     </div>
-
-  </div>
-
-    <!-- IMAGE 3 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img 3.jpeg">
-
-    <div class="gallery-text">
-        Boba Workshop Rewards
-    </div>
-
-  </div>
-
-  <!-- IMAGE 4 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img 4.jpeg">
-
-    <div class="gallery-text">
-      Boba Workshop Rewards
-    </div>
-
-  </div>
-
-  <!-- IMAGE 5 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img 5.jpeg">
-
-    <div class="gallery-text">
-      Boba Workshop Rewards
-    </div>
-
-  </div>
-
-  <!-- IMAGE 6 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img 6.jpeg">
-
-    <div class="gallery-text">
-      Boba Workshop Rewards
-    </div>
-
-  </div>
-
-  <!-- IMAGE 7 -->
-
-  <div class="gallery-item">
-
-    <img src="assets/gallery/img 7.jpeg">
-
-    <div class="gallery-text">
-      Boba Workshop Rewards
-    </div>
-
-  </div>
-
-</div>
-
-<!-- LIGHTBOX -->
-
-<div id="lightbox">
-
-  <span id="close">
-    &times;
-  </span>
-
-  <img id="lightbox-img">
-
-  <p id="lightbox-text"></p>
-
-</div>
-
-<footer class="footer">
-  <div class="footer-container">
-
-    <div class="footer-brand">
-      <h2>Elyra Club</h2>
-      <p>Build • Learn • Create</p>
-      <p class="footer-desc">
-        A teen-led innovation community powered by Hack Club.
-      </p>
-    </div>
-
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <a href="about.html">About</a>
-      <a href="events.html">Events</a>
-      <a href="team.html">Team</a>
-      <a href="founders.html">Founders</a>
-      <a href="https://hackclub.com/conduct">Code Of Conduct</a>
-      <a href="https://hackclub.com/privacy-and-terms">Privacy and Terms</a>
-      <a href="https://hackclub.com/safety">Safety</a>
-      <a href="https://hackclub.com/safeguarding">SafeGuarding</a>
-    </div>
-
-    <div class="footer-links">
-      <h3>Skill Arenas</h3>
-      <a href="nexus-forge.html">Nexus Forge</a>
-      <a href="helix-lab.html">Helix Lab</a>
-      <a href="appocalypse.html">Appocalypse</a>
-      <a href="aether-arena.html">Aether Arena</a>
-    </div>
-
-    <div class="footer-links">
-      <h3>Connect</h3>
-      <a href="https://www.instagram.com/official_elyraclub" target="_blank">Instagram</a>
-      <a href="https://www.linkedin.com/in/elyra-club-1212ba417/?isSelfProfile=true" target="_blank">LinkedIn</a>
-      <a href="https://github.com/elyra-club-hc" target="_blank">GitHub</a>
-      <a href="mailto:elyraclub@gmail.com">elyra.club@gmail.com</a>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Elyra Club • Powered by Hack Club </p>
-    <p>From ideas to reality.</p>
-  </div>
-</footer>
-
-<script>
-
-/* ===== LIGHTBOX ===== */
-
-const items =
-document.querySelectorAll(".gallery-item");
-
-const lightbox =
-document.getElementById("lightbox");
-
-const img =
-document.getElementById("lightbox-img");
-
-const text =
-document.getElementById("lightbox-text");
-
-items.forEach(item=>{
-
-  item.onclick = ()=>{
-
-    img.src =
-    item.querySelector("img").src;
-
-    text.innerText =
-    item.querySelector(".gallery-text").innerText;
-
-    lightbox.style.display="flex";
-  };
-
-});
-
-document.getElementById("close").onclick = ()=>{
-
-  lightbox.style.display="none";
-};
-
-lightbox.onclick = (e)=>{
-
-  if(e.target===lightbox){
-
-    lightbox.style.display="none";
-  }
-
-};
-
-</script>
-
-<script type="module">
-
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
-
-import {
-getAuth,
-onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-
-const app = initializeApp({
-
-  apiKey:"AIzaSyDi1ND91tW2RP23926SoY6j9GX9vKGCSOQ",
-
-  authDomain:"nova-club-vinayak.firebaseapp.com",
-
-  projectId:"nova-club-vinayak"
-
-});
-
-const auth = getAuth(app);
-
-/* NAVBAR ELEMENTS */
-
-const loginBtn =
-document.getElementById("loginBtn");
-
-const joinBtn =
-document.getElementById("joinBtn");
-
-const dashboardLink =
-document.getElementById("dashboardLink");
-
-const logoutBtn =
-document.getElementById("logoutBtn");
-
-/* AUTH CHECK */
-
-onAuthStateChanged(auth,(user)=>{
-
-  if(user){
-
-    loginBtn.style.display="none";
-
-    joinBtn.style.display="none";
-
-    dashboardLink.style.display="block";
-
-    logoutBtn.style.display="block";
-
-  }else{
-
-    loginBtn.style.display="block";
-
-    joinBtn.style.display="block";
-
-    dashboardLink.style.display="none";
-
-    logoutBtn.style.display="none";
-  }
-
-});
-
-/* LOGOUT */
-
-logoutBtn.onclick = async ()=>{
-
-  await signOut(auth);
-
-  location.href="index.html";
-};
-
-</script>
-
+  </footer>
+
+  <script type="module" src="js/site.js"></script>
+  <script>
+    const cards = Array.from(document.querySelectorAll('#galleryGrid .gallery-card'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    let idx = 0;
+
+    function openAt(i) {
+      idx = (i + cards.length) % cards.length;
+      const img = cards[idx].querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbTitle.textContent = cards[idx].dataset.title || '';
+      lightbox.classList.add('open');
+    }
+
+    cards.forEach((c, i) => c.addEventListener('click', () => openAt(i)));
+    document.getElementById('prevPhoto').addEventListener('click', () => openAt(idx - 1));
+    document.getElementById('nextPhoto').addEventListener('click', () => openAt(idx + 1));
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+      if (e.key === 'ArrowLeft') openAt(idx - 1);
+      if (e.key === 'ArrowRight') openAt(idx + 1);
+    });
+  </script>
 </body>
 </html>

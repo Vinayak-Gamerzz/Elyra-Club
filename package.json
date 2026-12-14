@@ -1,0 +1,13 @@
+{
+  "name": "elyra-club",
+  "private": true,
+  "scripts": {
+    "dev": "cf dev",
+    "build": "wrangler build",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "cf": "^0.15.0",
+    "wrangler": "^4.173.1"
+  }
+}
