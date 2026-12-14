@@ -8,9 +8,8 @@ Official website and member portal for **Elyra Club**, a student-run Hack Club c
 - **Member Portal**: Firebase-backed signup, login, logout, profile editing, daily streak counter, custom project tracking, and review submissions.
 - **Light & Dark Mode**: Saved theme switch across all pages.
 
-## Club Leadership & Founders
+## Club Leadership & Founder
 - Vinayak Tiwari (Founder)
-- Harshita (Co-Founder)
 - Aditya Prasad / Adi (Club Leader)
 
 ## Run Locally
