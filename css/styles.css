@@ -1,31 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --bg: #faf8f4;
-  --bg-alt: #f2efe8;
+  --bg: #ffffff;
+  --bg-alt: #f5f6f8;
   --card: #ffffff;
-  --ink: #171614;
-  --muted: #5c574f;
-  --soft: #7b756b;
-  --line: #e4dfd5;
-  --line-dark: #c9c1b2;
+  --ink: #141518;
+  --muted: #424650;
+  --soft: #535865;
+  --line: #e2e5ea;
+  --line-dark: #c4c9d4;
 
-  --brand: #ec3750;
-  --brand-hover: #d4263f;
-  --brand-soft: rgba(236, 55, 80, 0.1);
+  --brand: #c91d38;
+  --brand-hover: #ae1730;
+  --brand-btn: #c91d38;
+  --brand-btn-hover: #ae1730;
+  --brand-soft: rgba(201, 29, 56, 0.1);
 
-  --blue: #2563eb;
-  --blue-soft: rgba(37, 99, 235, 0.1);
-  --teal: #0d9488;
-  --teal-soft: rgba(13, 148, 136, 0.1);
-  --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.12);
-  --indigo: #4f46e5;
-  --indigo-soft: rgba(79, 70, 229, 0.1);
+  --blue: #1d4ed8;
+  --blue-soft: rgba(29, 78, 216, 0.1);
+  --teal: #0f766e;
+  --teal-soft: rgba(15, 118, 110, 0.1);
+  --amber: #92400e;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+  --indigo: #4338ca;
+  --indigo-soft: rgba(67, 56, 202, 0.1);
 
-  --nav-bg: rgba(250, 248, 244, 0.92);
-  --shadow: 0 2px 10px rgba(23, 22, 20, 0.05);
-  --hard-shadow: 4px 4px 0 #171614;
+  --nav-bg: rgba(255, 255, 255, 0.93);
+  --shadow: 0 2px 10px rgba(20, 21, 24, 0.05);
+  --hard-shadow: 4px 4px 0 #141518;
   --radius: 10px;
 }
 
@@ -35,23 +37,25 @@ html.dark {
   --bg-alt: #191816;
   --card: #1b1a18;
   --ink: #f5f2eb;
-  --muted: #b5afa4;
-  --soft: #857f74;
+  --muted: #cec7bb;
+  --soft: #aca497;
   --line: #2c2a26;
   --line-dark: #433f38;
 
-  --brand: #ff475f;
-  --brand-hover: #ff6176;
-  --brand-soft: rgba(255, 71, 95, 0.14);
+  --brand: #ff6b7d;
+  --brand-hover: #ff8594;
+  --brand-btn: #c91d38;
+  --brand-btn-hover: #dd2340;
+  --brand-soft: rgba(255, 107, 125, 0.15);
 
-  --blue: #60a5fa;
-  --blue-soft: rgba(96, 165, 250, 0.14);
-  --teal: #2dd4bf;
-  --teal-soft: rgba(45, 212, 191, 0.14);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
-  --indigo: #818cf8;
-  --indigo-soft: rgba(129, 140, 248, 0.15);
+  --blue: #93c5fd;
+  --blue-soft: rgba(147, 197, 253, 0.15);
+  --teal: #5eead4;
+  --teal-soft: rgba(94, 234, 212, 0.15);
+  --amber: #fcd34d;
+  --amber-soft: rgba(252, 211, 77, 0.15);
+  --indigo: #a5b4fc;
+  --indigo-soft: rgba(165, 180, 252, 0.16);
 
   --nav-bg: rgba(17, 17, 16, 0.92);
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -75,7 +79,7 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
@@ -84,7 +88,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   color: var(--ink);
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -159,7 +163,7 @@ textarea {
   align-items: center;
   gap: 9px;
   text-decoration: none;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
   font-size: 19px;
   flex-shrink: 0;
@@ -301,7 +305,7 @@ html.dark .icon-moon { display: none; }
   display: block;
 }
 
-.mobile-drawer a {
+.mobile-drawer > a {
   display: block;
   padding: 9px 4px;
   text-decoration: none;
@@ -311,7 +315,7 @@ html.dark .icon-moon { display: none; }
   border-bottom: 1px solid var(--line);
 }
 
-.mobile-drawer a:last-of-type {
+.mobile-drawer > a:last-of-type {
   border-bottom: none;
 }
 
@@ -343,14 +347,14 @@ html.dark .icon-moon { display: none; }
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: var(--brand-btn);
   color: #ffffff;
-  border-color: var(--brand);
+  border-color: var(--brand-btn);
 }
 
 .btn-primary:hover {
-  background: var(--brand-hover);
-  border-color: var(--brand-hover);
+  background: var(--brand-btn-hover);
+  border-color: var(--brand-btn-hover);
 }
 
 .btn-ink {
@@ -380,7 +384,8 @@ html.dark .icon-moon { display: none; }
 }
 
 .btn-danger:hover {
-  background: var(--brand);
+  background: var(--brand-btn);
+  border-color: var(--brand-btn);
   color: #ffffff;
 }
 
@@ -477,7 +482,7 @@ html.dark .icon-moon { display: none; }
 
 .num-item strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 26px;
   line-height: 1.1;
 }
@@ -627,7 +632,7 @@ html.dark .icon-moon { display: none; }
 .t-red .track-icon { background: var(--brand-soft); color: var(--brand); }
 
 .track-card h3 {
-  font-size: 20px;
+  font-size: 21px;
   margin-bottom: 8px;
 }
 
@@ -673,7 +678,7 @@ html.dark .icon-moon { display: none; }
 }
 
 .step-box h3 {
-  font-size: 18px;
+  font-size: 20px;
   margin-bottom: 6px;
 }
 
@@ -706,7 +711,7 @@ html.dark .icon-moon { display: none; }
 }
 
 .mini-program h4 {
-  font-size: 16.5px;
+  font-size: 16px;
   margin: 10px 0 6px;
 }
 
@@ -998,7 +1003,7 @@ html.dark .icon-moon { display: none; }
 
 .stat-tile strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 28px;
   line-height: 1.1;
   margin-bottom: 4px;
@@ -1041,7 +1046,7 @@ html.dark .icon-moon { display: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 40px;
   font-weight: 700;
 }
@@ -1089,6 +1094,7 @@ html.dark .icon-moon { display: none; }
   margin-bottom: 14px;
 }
 
+.event-row h2,
 .event-row h3 {
   font-size: 18px;
   margin-bottom: 4px;
@@ -1191,7 +1197,7 @@ html.dark .icon-moon { display: none; }
 
 .mini-stat strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 20px;
 }
 
@@ -1404,7 +1410,7 @@ html.dark .icon-moon { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 12px;
@@ -1520,7 +1526,7 @@ html.dark .icon-moon { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
   font-size: 18px;
   margin-bottom: 10px;

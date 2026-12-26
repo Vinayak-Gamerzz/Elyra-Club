@@ -6,6 +6,8 @@
 .wrangler/**
 .cloudflare/
 .cloudflare/**
+.impeccable/
+.impeccable/**
 node_modules/
 node_modules/**
 .gitignore
