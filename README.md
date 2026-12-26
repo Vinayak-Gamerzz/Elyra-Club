@@ -4,7 +4,7 @@ Official website and member portal for **Elyra Club**, a student-run Hack Club c
 
 ## What's Inside
 - **Skill Arenas**: Nexus Forge (Web), Helix Lab (Hardware & CAD), Appocalypse (Apps & CLI), and Aether Arena (Games).
-- **Live Hack Club Programs**: All 46 ongoing and upcoming programs synced from `hackclub.com/programs` with category filters and search.
+- **Live Hack Club Programs**: All 48 ongoing and upcoming programs synced from `hackclub.com/programs` (including Tailon, Explorables Challenge, Throttle, Waypoint, Voyage, Boba Drops, Sprig, and more) with category filters and search.
 - **Member Portal**: Firebase-backed signup, login, logout, profile editing, daily streak counter, custom project tracking, and review submissions.
 - **Light & Dark Mode**: Saved theme switch across all pages.
 

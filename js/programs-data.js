@@ -1,509 +1,676 @@
-// Live Hack Club programs synced from hackclub.com/programs
+// Live Hack Club programs synced from hackclub.com/programs (Dec 26, 2026)
 export const hackClubPrograms = [
   {
-    id: "voyage",
-    name: "Voyage",
-    url: "https://voyage.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web", "app", "game", "hardware"],
-    dates: "Dec 9 – Mar 7",
-    description: "Explore Treasure Island with friends, join campaigns, and win prizes!"
+    "id": "tailon",
+    "name": "Tailon",
+    "url": "https://tailon.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Dec 20 – Jan 31",
+    "description": "Make animal-themed websites, apps, games, and electronics — earn animal-themed prizes!"
   },
   {
-    id: "boba-drops",
-    name: "Boba Drops",
-    url: "https://boba.hackclub.com",
-    status: "ongoing",
-    format: "Online & Club",
-    category: "web",
-    arenas: ["web"],
-    dates: "Ongoing",
-    description: "Build a personal website, earn $5 for boba!"
+    "id": "voyage",
+    "name": "Voyage",
+    "url": "https://voyage.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Dec 9 – Mar 7",
+    "description": "Explore Treasure Island with friends, join campaigns, and win prizes!"
   },
   {
-    id: "swirl",
-    name: "Swirl",
-    url: "https://swirl.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web"],
-    dates: "Ongoing",
-    description: "Build a Website Get Free Ice Cream!"
+    "id": "explorables-challenge",
+    "name": "Explorables Challenge",
+    "url": "https://explorables.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online & SF Hackathon",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "Dec 14 – Ongoing",
+    "description": "Make an explorable, get prizes, top 50 qualify for all-expenses-paid hackathon in San Francisco!"
   },
   {
-    id: "vibes",
-    name: "Vibes",
-    url: "https://vibes.hackclub.com",
-    status: "ongoing",
-    format: "Online & Club",
-    category: "web",
-    arenas: ["web"],
-    dates: "Ongoing",
-    description: "Build a website with good vibes (and a little help from AI) and throw a club pizza party!"
+    "id": "throttle",
+    "name": "Throttle",
+    "url": "https://throttle.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Dec 14 – Ongoing",
+    "description": "Build anything that can fly. We fund it."
   },
   {
-    id: "flavorless",
-    name: "Flavorless",
-    url: "https://flavorless.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web"],
-    dates: "May 1 – Jul 2",
-    description: "Build a functional website without any CSS and show off your unique style!"
+    "id": "waypoint",
+    "name": "Waypoint",
+    "url": "https://waypoint.hackclub.com/",
+    "status": "upcoming",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Jan 1 – Apr 1",
+    "description": "Design a robot and get the parts to build it!"
   },
   {
-    id: "hacklet",
-    name: "Hacklet",
-    url: "https://hacklet.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web", "app"],
-    dates: "Nov 1 – Feb 1",
-    description: "Build a creative JavaScript bookmarklet in two hours and earn $10 for a domain!"
+    "id": "cocoa",
+    "name": "Cocoa",
+    "url": "https://cocoa.hackclub.com",
+    "status": "upcoming",
+    "format": "In-person (Across the US and Canada)",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "Jan 15 – Jan 16",
+    "description": "Website jams across North America!"
   },
   {
-    id: "battletown",
-    name: "Battletown",
-    url: "https://battletown.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web", "game", "app"],
-    dates: "Dec 1 – Dec 31",
-    description: "Make projects, fight bosses, and earn loot as you ship builds."
+    "id": "prizepool",
+    "name": "PrizePool",
+    "url": "https://prizepool.hackclub.com",
+    "status": "upcoming",
+    "format": "Online",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Jan 1 – Mar 31",
+    "description": "Ship 1 hour: get $6 in prizes and $2 goes into the pool and you could win the entire pool."
   },
   {
-    id: "disposition",
-    name: "Disposition",
-    url: "https://hackclub.com/programs",
-    status: "ongoing",
-    format: "Online",
-    category: "web",
-    arenas: ["web", "app", "game"],
-    dates: "Ongoing",
-    description: "A physical media based You Ship, We Ship program."
+    "id": "boba-drops",
+    "name": "Boba Drops",
+    "url": "https://boba.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & Club",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "Ongoing",
+    "description": "Build a personal website, earn $5 for boba!"
   },
   {
-    id: "sprig",
-    name: "Sprig",
-    url: "https://sprig.hackclub.com",
-    status: "ongoing",
-    format: "Online & Console",
-    category: "game",
-    arenas: ["game"],
-    dates: "Ongoing",
-    description: "Build a JS game and play it on your own handheld Sprig console!"
+    "id": "swirl",
+    "name": "Swirl",
+    "url": "https://swirl.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "Ongoing",
+    "description": "Build a Website Get Free Ice Cream!"
   },
   {
-    id: "cupid",
-    name: "Cupid",
-    url: "https://cupid.hackclub.com?ref=programs-page",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game", "app"],
-    dates: "Dec 4 – Feb 5",
-    description: "Build LÖVE games in the web editor and earn prizes!"
+    "id": "wonders",
+    "name": "Wonders",
+    "url": "https://wonders.hackclub.com",
+    "status": "upcoming",
+    "format": "Online",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game"
+    ],
+    "dates": "Jan 1 – Mar 1",
+    "description": "Upcoming Hack Club winter creative showcase track."
   },
   {
-    id: "shredder",
-    name: "Shredder",
-    url: "https://shredder.hackclub.com/",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "game",
-    arenas: ["game"],
-    dates: "Nov 9 – Mar 31",
-    description: "Make rhythm games and play rhythm games."
+    "id": "uplink",
+    "name": "Uplink",
+    "url": "https://uplink.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Dec 16 – Mar 28",
+    "description": "Learn to build real hardware projects, then join us at one of six hardware hackathons across the US!"
   },
   {
-    id: "mipmap",
-    name: "Mipmap",
-    url: "https://mipmap.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game"],
-    dates: "Oct 8 – Jan 1",
-    description: "Make a game without an engine and earn prizes down your Tech Tree!"
+    "id": "relive",
+    "name": "Relive",
+    "url": "https://relive.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game"
+    ],
+    "dates": "Dec 5 – Dec 31",
+    "description": "ship 1 hour, keep the stream going (and make me come to your city)!"
   },
   {
-    id: "taiyaki",
-    name: "Taiyaki",
-    url: "https://taiyaki.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "game",
-    arenas: ["game"],
-    dates: "Oct 6 – Feb 27",
-    description: "Build games for 75 hours and earn a trip to Japan!"
+    "id": "cupid",
+    "name": "Cupid",
+    "url": "https://cupid.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Dec 4 – Feb 5",
+    "description": "Build LÖVE games in our web editor, get prizes!"
   },
   {
-    id: "storyboard-v3",
-    name: "Storyboard V3",
-    url: "https://storyboard.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game"],
-    dates: "Sep 30 – Feb 28",
-    description: "Work on a visual novel and earn prizes!"
+    "id": "disposition",
+    "name": "Disposition",
+    "url": "https://disposition.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web",
+      "app",
+      "game"
+    ],
+    "dates": "Dec 1 – Jan 17",
+    "description": "A physical media based You Ship, We Ship program."
   },
   {
-    id: "re-dream",
-    name: "Re-Dream",
-    url: "https://re-dream.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game"],
-    dates: "Ongoing",
-    description: "Make your dream game come to life!"
+    "id": "battletown",
+    "name": "Battletown",
+    "url": "https://battletown.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web",
+      "game",
+      "app"
+    ],
+    "dates": "Dec 1 – Dec 31",
+    "description": "Make projects, fight bosses, and earn loot as you ship builds."
   },
   {
-    id: "jame-gam",
-    name: "Jame Gam",
-    url: "https://jamegam.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game"],
-    dates: "Jun 18 – Dec 18",
-    description: "A community of teenagers who enter game jams together. Build a game, get prizes."
+    "id": "tty",
+    "name": "TTY",
+    "url": "https://tty.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "app",
+    "arenas": [
+      "app"
+    ],
+    "dates": "Nov 20 – Jan 10",
+    "description": "Ship terminal apps, get awesome prizes — best rates in Hack Club to boot!"
   },
   {
-    id: "hackcraft-mod-edition",
-    name: "Hackcraft Mod Edition",
-    url: "https://hackcraft.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game", "app"],
-    dates: "Through Dec 31",
-    description: "Create a Minecraft mod, earn a free game and server hosting!"
+    "id": "fellows",
+    "name": "Fellows",
+    "url": "https://fellows.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app"
+    ],
+    "dates": "Nov 18 – Feb 28",
+    "description": "spend 9 weeks building and getting users, then pitch to real VCs in San Francisco"
   },
   {
-    id: "folktale",
-    name: "Folktale",
-    url: "https://folktale.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game", "app"],
-    dates: "Ongoing",
-    description: "Learn Python, make a game, and get free stickers!"
+    "id": "haggle",
+    "name": "Haggle",
+    "url": "https://haggle.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "app",
+    "arenas": [
+      "app",
+      "web"
+    ],
+    "dates": "Nov 18 – Jan 15",
+    "description": "Open-source Hack Club app and negotiation challenge track."
   },
   {
-    id: "modrinth",
-    name: "Modrinth Jam",
-    url: "https://jam.modrinth.com",
-    status: "ongoing",
-    format: "Online",
-    category: "game",
-    arenas: ["game"],
-    dates: "Dec 4 – Jan 7",
-    description: "Modrinth — a Hack Club community game & mod jam."
+    "id": "fjording-it",
+    "name": "Fjording It",
+    "url": "https://fjording.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Nov 15 – Ongoing",
+    "description": "Code 100 hours, spend a week on a fjord in Norway this April!"
   },
   {
-    id: "forge",
-    name: "Forge",
-    url: "https://forge.hackclub.com",
-    status: "ongoing",
-    format: "Online & Event",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Aug 11 – Jan 1",
-    description: "Design and build hardware projects — get funding and a ticket to Hackaday Supercon."
+    "id": "molten",
+    "name": "Molten",
+    "url": "https://molten.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Nov 14 – Ongoing",
+    "description": "Molten is the coziest hackathon around, happening in Reykjavík in February 2027. RSVP now!"
   },
   {
-    id: "fabricate",
-    name: "Fabricate",
-    url: "https://fabricate.hackclub.com/?utm_source=programs_page",
-    status: "ongoing",
-    format: "Online",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Sep 30 – Dec 31",
-    description: "Design a hardware project and Hack Club will pay for it."
+    "id": "bashed",
+    "name": "Bashed",
+    "url": "https://bashed.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "app",
+    "arenas": [
+      "app"
+    ],
+    "dates": "Nov 10 – Feb 28",
+    "description": "Write shell scripts, conquer challenges, and earn awesome loot!"
   },
   {
-    id: "half-life",
-    name: "Half Life",
-    url: "https://halflife.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Oct 5 – Dec 14",
-    description: "Become a hardware expert in 10 weeks and get a 3D printer."
+    "id": "shredder",
+    "name": "Shredder",
+    "url": "https://shredder.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Nov 9 – Mar 31",
+    "description": "Make Rhythm Games, Play Rhythm Games"
   },
   {
-    id: "fallen",
-    name: "Fallen",
-    url: "https://fallen.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Oct 18 – Dec 14",
-    description: "Build your dream hardware project for free and present it in Shenzhen, China."
+    "id": "crossroads",
+    "name": "Crossroads",
+    "url": "https://crossroads.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Nov 6 – Feb 28",
+    "description": "A 5-day journey across Europe by train — earn stamps for event tickets and prizes."
   },
   {
-    id: "torque",
-    name: "Torque",
-    url: "https://torque.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Oct 27 – Dec 30",
-    description: "Make a project with motors, get it funded! Earn prizes like Pinecils, hotplates, and more."
+    "id": "hacklet",
+    "name": "Hacklet",
+    "url": "https://hacklet.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web",
+      "app"
+    ],
+    "dates": "Nov 1 – Feb 1",
+    "description": "Build a creative JavaScript bookmarklet in two hours and earn $10 for a domain!"
   },
   {
-    id: "uplink",
-    name: "Uplink",
-    url: "https://uplink.hackclub.com?source=programs",
-    status: "upcoming",
-    format: "Online & In-Person",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Dec 16 – Mar 28",
-    description: "6 hardware hackathons across the US, open to teen hardware builders."
+    "id": "survive",
+    "name": "Survive",
+    "url": "https://survive.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Nov 1 – Ongoing",
+    "description": "Build an offline outdoor project and earn cool camping prizes!"
   },
   {
-    id: "fusering",
-    name: "FuseRing",
-    url: "https://fusering.hackclub.com",
-    status: "ongoing",
-    format: "Online & Club",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Ongoing",
-    description: "Design a 3D keyring and get your creation manufactured plus a carabiner!"
+    "id": "torque",
+    "name": "Torque",
+    "url": "https://torque.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Oct 27 – Dec 30",
+    "description": "Make a project with motors, get it funded! Earn prizes in the shop like pinecils, hotplates, and more."
   },
   {
-    id: "bakebuild",
-    name: "BakeBuild",
-    url: "https://bakebuild.hackclub.com/",
-    status: "ongoing",
-    format: "Online & Club",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Ongoing",
-    description: "Create a CAD model of a cookie cutter and get a 3D printed version plus cookies!"
+    "id": "embassy",
+    "name": "Embassy",
+    "url": "https://embassy.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app"
+    ],
+    "dates": "Oct 11 – Jan 7",
+    "description": "Get a custom-made, personalized Hack Club Passport & ID to collect & bring to events. Fully compatible with Attend Check-In."
   },
   {
-    id: "cq",
-    name: "CQ",
-    url: "https://cq.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "hardware",
-    arenas: ["hardware", "web", "app"],
-    dates: "Ongoing",
-    description: "Build a project about amateur radio, like a custom transceiver or logger, and earn radio prizes."
+    "id": "mipmap",
+    "name": "Mipmap",
+    "url": "https://mipmap.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game",
+      "app"
+    ],
+    "dates": "Oct 8 – Jan 1",
+    "description": "Make a game without an engine, earn prizes down your Tech Tree!"
   },
   {
-    id: "survive",
-    name: "Survive",
-    url: "https://survive.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "hardware",
-    arenas: ["hardware"],
-    dates: "Ongoing",
-    description: "Build an offline outdoor project and earn cool camping prizes!"
+    "id": "taiyaki",
+    "name": "Taiyaki",
+    "url": "https://taiyaki.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Oct 6 – Feb 27",
+    "description": "gamedev for 75 hours & we'll take ya to japan :D"
   },
   {
-    id: "tickets",
-    name: "Tickets",
-    url: "https://tickets.hackclub.com/",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app"],
-    dates: "Nov 24 – Dec 17",
-    description: "Build a project themed around a movie you love and earn tickets to go watch more movies!"
+    "id": "fabricate",
+    "name": "Fabricate",
+    "url": "https://fabricate.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Sep 30 – Dec 31",
+    "description": "Design a hardware project and we’ll pay for it"
   },
   {
-    id: "bashed",
-    name: "Bashed",
-    url: "https://bashed.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app"],
-    dates: "Nov 10 – Feb 28",
-    description: "Write shell scripts, conquer challenges, and get awesome loot!"
+    "id": "storyboard-v3",
+    "name": "Storyboard V3",
+    "url": "https://storyboard.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Sep 30 – Feb 28",
+    "description": "Work on a visual novel, get prizes! ★.+*"
   },
   {
-    id: "haggle",
-    name: "Haggle",
-    url: "https://haggle.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app"],
-    dates: "Nov 18 – Jan 15",
-    description: "Weekly machine learning contests. Catch fraud, climb the leaderboard, get stickers and prizes!"
+    "id": "terra",
+    "name": "Terra",
+    "url": "https://terra.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "app",
+    "arenas": [
+      "app",
+      "web"
+    ],
+    "dates": "Sep 28 – Jan 10",
+    "description": "Code each week, grow your farm, get a laptop!"
   },
   {
-    id: "tty",
-    name: "TTY",
-    url: "https://tty.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app"],
-    dates: "Nov 20 – Jan 10",
-    description: "Terminal and command-line software building challenge."
+    "id": "expedition",
+    "name": "Expedition",
+    "url": "https://expedition.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Sep 10 – Jan 1",
+    "description": "Build whatever you want and track the time you spend making it. Your hours unlock grants for real gear, or a travel grant to our in-person hackathon in Galway, Dec 4 to 6."
   },
   {
-    id: "terra",
-    name: "Terra",
-    url: "https://terra.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app"],
-    dates: "Sep 28 – Jan 10",
-    description: "Code each week, grow your virtual farm, and get a laptop!"
+    "id": "twisted",
+    "name": "Twisted",
+    "url": "https://twisted.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "app",
+    "arenas": [
+      "app",
+      "web",
+      "game",
+      "hardware"
+    ],
+    "dates": "Sep 8 – Ongoing",
+    "description": "Join a Twisted YSWS where you build cool projects, complete challenges, and work your way through a roadmap to earn a PC!"
   },
   {
-    id: "twisted",
-    name: "Twisted",
-    url: "https://twisted.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "app",
-    arenas: ["app", "web", "game", "hardware"],
-    dates: "Ongoing",
-    description: "Build projects, complete challenges, and work through a roadmap to earn a PC!"
+    "id": "cq",
+    "name": "CQ",
+    "url": "https://cq.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware",
+      "app"
+    ],
+    "dates": "Sep 5 – Ongoing",
+    "description": "Build a project about amateur radio, like a custom transceiver, or a logger for your computer, and earn radio-related prizes."
   },
   {
-    id: "expedition",
-    name: "Expedition",
-    url: "https://expedition.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "app",
-    arenas: ["app", "web", "game", "hardware"],
-    dates: "Sep 10 – Jan 1",
-    description: "Build whatever you want and track your hours to unlock grants for real gear."
+    "id": "folktale",
+    "name": "Folktale",
+    "url": "https://folktale.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game",
+      "app"
+    ],
+    "dates": "Aug 18 – Ongoing",
+    "description": "Learn Python, Make a Game, Get Free Stickers!"
   },
   {
-    id: "coral",
-    name: "Coral",
-    url: "https://coral.hackclub.com?ref=programs",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["web", "app", "hardware"],
-    dates: "Aug 10 – Feb 28",
-    description: "Create a project, earn shells, and camp out on a beach in Australia!"
+    "id": "forge",
+    "name": "Forge",
+    "url": "https://forge.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Aug 11 – Jan 1",
+    "description": "Design and build hardware projects - get funding and a ticket to Hackaday Supercon 2026"
   },
   {
-    id: "phantom",
-    name: "Phantom",
-    url: "https://phantom.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["web", "app", "game", "hardware"],
-    dates: "Aug 6 – Mar 1",
-    description: "Build creative projects for 50 hours, then fly to an escape room hackathon in Philadelphia."
+    "id": "coral",
+    "name": "Coral",
+    "url": "https://coral.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "hardware"
+    ],
+    "dates": "Aug 10 – Feb 28",
+    "description": "Create a project, earn shells, and camp out on a beach in Australia!"
   },
   {
-    id: "fellows",
-    name: "Fellows",
-    url: "https://fellows.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["app", "web"],
-    dates: "Nov 18 – Feb 28",
-    description: "Spend 9 weeks building and getting users, then pitch to real VCs in San Francisco."
+    "id": "club-shop",
+    "name": "Club Shop",
+    "url": "https://clubs.hackclub.com/",
+    "status": "ongoing",
+    "format": "Club Chapter",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Ongoing",
+    "description": "Don't run your programming club alone, make it a Hack Club! Run workshops, ship projects, get rewards with friends for free!"
   },
   {
-    id: "fjording-it",
-    name: "Fjording It",
-    url: "https://fjording.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["app", "web"],
-    dates: "Ongoing",
-    description: "Code 100 hours, spend a week on a fjord in Norway this April!"
+    "id": "phantom",
+    "name": "Phantom",
+    "url": "https://phantom.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "events",
+    "arenas": [
+      "web",
+      "app",
+      "game",
+      "hardware"
+    ],
+    "dates": "Aug 6 – Mar 1",
+    "description": "Build creative projects for 50 hours, then fly to an escape room hackathon in Philadelphia."
   },
   {
-    id: "molten",
-    name: "Molten",
-    url: "https://molten.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["app", "web"],
-    dates: "Ongoing",
-    description: "The coziest hackathon around, happening in Reykjavík in February 2027."
+    "id": "re-dream",
+    "name": "Re-Dream",
+    "url": "https://re-dream.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Jul 17 – Ongoing",
+    "description": "Make your dream game come to life!"
   },
   {
-    id: "crossroads",
-    name: "Crossroads",
-    url: "https://crossroads.hackclub.com",
-    status: "ongoing",
-    format: "Online & In-Person",
-    category: "events",
-    arenas: ["app", "web"],
-    dates: "Nov 6 – Feb 28",
-    description: "6 cities, 5 days, 30 teens across Europe by train — earn stamps for laptops and 3D printers."
+    "id": "jame-gam",
+    "name": "Jame Gam",
+    "url": "https://jamegam.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Jun 18 – Jan 31",
+    "description": "a community of teenagers who enter game jams together. build a game, get prizes."
   },
   {
-    id: "relive",
-    name: "Relive",
-    url: "https://relive.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "events",
-    arenas: ["app", "web"],
-    dates: "Dec 5 – Dec 31",
-    description: "Ship 1 hour and keep the builder stream going!"
+    "id": "flavorless",
+    "name": "Flavorless",
+    "url": "https://flavorless.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "May 1 – Jul 2",
+    "description": "Build a functional website without any CSS and show off your unique style!"
   },
   {
-    id: "embassy",
-    name: "Embassy",
-    url: "https://embassy.hackclub.com",
-    status: "ongoing",
-    format: "Online",
-    category: "events",
-    arenas: ["app"],
-    dates: "Oct 11 – Jan 7",
-    description: "Get a custom-made, personalized Hack Club Passport & ID to bring to events."
+    "id": "vibes",
+    "name": "Vibes",
+    "url": "https://vibes.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & Club",
+    "category": "web",
+    "arenas": [
+      "web"
+    ],
+    "dates": "Ongoing",
+    "description": "Build a website with good vibes (and a little help from AI) and throw a club pizza party!"
   },
   {
-    id: "club-shop",
-    name: "Club Shop",
-    url: "https://clubs.hackclub.com/",
-    status: "ongoing",
-    format: "In-Person",
-    category: "events",
-    arenas: ["hardware", "web"],
-    dates: "Ongoing",
-    description: "Run Hack Club workshops, ship projects, and earn free club rewards with friends!"
+    "id": "fusering",
+    "name": "FuseRing",
+    "url": "https://fusering.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Aug 20 – Ongoing",
+    "description": "Design a keyring and get your creation plus a carabiner to hang it!"
   },
   {
-    id: "wonders",
-    name: "Wonders",
-    url: "https://wonders.hackclub.com",
-    status: "upcoming",
-    format: "Online",
-    category: "events",
-    arenas: ["web", "app"],
-    dates: "Jan 1 – Mar 1",
-    description: "Upcoming Hack Club winter creative building program."
+    "id": "bakebuild",
+    "name": "BakeBuild",
+    "url": "https://bakebuild.hackclub.com/",
+    "status": "ongoing",
+    "format": "Online & In-person",
+    "category": "hardware",
+    "arenas": [
+      "hardware"
+    ],
+    "dates": "Jan 10 – Ongoing",
+    "description": "Create a CAD model of a cookie cutter and get a 3D printed version plus cookies!"
+  },
+  {
+    "id": "hackcraft-mod-edition",
+    "name": "Hackcraft Mod Edition",
+    "url": "https://hackcraft.hackclub.com",
+    "status": "ongoing",
+    "format": "Online",
+    "category": "game",
+    "arenas": [
+      "game",
+      "app"
+    ],
+    "dates": "Oct 21 – Dec 31",
+    "description": "Create a Minecraft mod, earn a free game and server hosting!"
+  },
+  {
+    "id": "sprig",
+    "name": "Sprig",
+    "url": "https://sprig.hackclub.com",
+    "status": "ongoing",
+    "format": "Online & Console",
+    "category": "game",
+    "arenas": [
+      "game"
+    ],
+    "dates": "Ongoing",
+    "description": "Build a JS game and play it on your own console!"
   }
 ];
